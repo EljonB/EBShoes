@@ -3,19 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>eBOSS Brand - Black Friday Luxury Selection</title>
+    <title>eBOSS Brand - Black Friday Selection</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-color: #0b0c0e;
-            --text-main: #f4f4f6;
-            --text-muted: #8e8e93;
-            --border-color: #202024;
-            --card-bg: #141417;
-            --accent-red: #d90429;
-            --accent-gold: #e5a93c;
-            --accent-hover: #b80322;
+            --bg-color: #171318;
+            --surface-soft: #1e1820;
+            --text-main: #fbf7f9;
+            --text-muted: #b8aab5;
+            --border-color: #322835;
+            --card-bg: #241d27;
+            --accent-berry: #e11d74;
+            --accent-rosegold: #f4b8a0;
+            --accent-blush: #f7c6d7;
+            --accent-hover: #be125f;
         }
 
         * {
@@ -32,17 +34,17 @@
             overflow-x: hidden;
         }
 
-        /* Top Bar - Luxury Banner */
+        /* Top Bar - Black Friday Feminine Banner */
         .top-announcement {
-            background: linear-gradient(90deg, #111114, #1a1a20, #111114);
-            color: var(--accent-gold);
+            background: linear-gradient(90deg, #241926, #382238, #241926);
+            color: var(--accent-rosegold);
             text-align: center;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 2.5px;
             padding: 12px 15px;
             text-transform: uppercase;
-            border-bottom: 1px solid rgba(229, 169, 60, 0.2);
+            border-bottom: 1px solid rgba(244, 184, 160, 0.25);
         }
 
         /* Header */
@@ -51,7 +53,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 20px 6%;
-            background: rgba(11, 12, 14, 0.95);
+            background: rgba(23, 19, 24, 0.94);
             backdrop-filter: blur(10px);
             position: sticky;
             top: 0;
@@ -67,7 +69,7 @@
         }
 
         .menu-icon:hover {
-            color: var(--accent-gold);
+            color: var(--accent-rosegold);
         }
 
         .header-right {
@@ -85,14 +87,14 @@
         }
 
         .search-icon:hover, .cart-icon:hover {
-            color: var(--accent-gold);
+            color: var(--accent-rosegold);
         }
 
         .cart-count {
             position: absolute;
             top: -8px;
             right: -10px;
-            background: var(--accent-red);
+            background: var(--accent-berry);
             color: #fff;
             font-size: 10px;
             font-weight: 700;
@@ -114,7 +116,7 @@
         }
 
         .logo span {
-            color: var(--accent-red);
+            color: var(--accent-berry);
         }
 
         /* Slide-out Menu (Drawer) */
@@ -124,7 +126,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.75);
+            background: rgba(10, 7, 11, 0.72);
             backdrop-filter: blur(4px);
             visibility: hidden;
             opacity: 0;
@@ -143,12 +145,12 @@
             left: -320px;
             width: 300px;
             height: 100%;
-            background: #111114;
+            background: var(--surface-soft);
             transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
             z-index: 1100;
             display: flex;
             flex-direction: column;
-            box-shadow: 5px 0 25px rgba(0,0,0,0.5);
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.45);
             border-right: 1px solid var(--border-color);
         }
 
@@ -173,7 +175,7 @@
         }
 
         .drawer-close:hover {
-            color: var(--accent-gold);
+            color: var(--accent-rosegold);
         }
 
         .drawer-links {
@@ -194,7 +196,7 @@
 
         .drawer-links li a:hover {
             background: var(--card-bg);
-            color: var(--accent-gold);
+            color: var(--accent-rosegold);
         }
 
         /* Search Overlay Modal */
@@ -204,7 +206,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(11, 12, 14, 0.98);
+            background: rgba(23, 19, 24, 0.97);
             z-index: 2500;
             display: flex;
             flex-direction: column;
@@ -238,7 +240,7 @@
             padding: 15px 20px 15px 50px;
             font-size: 16px;
             border: none;
-            border-bottom: 1px solid var(--accent-gold);
+            border-bottom: 1px solid var(--accent-rosegold);
             background: transparent;
             color: var(--text-main);
             outline: none;
@@ -250,7 +252,7 @@
             top: 50%;
             transform: translateY(-50%);
             font-size: 18px;
-            color: var(--accent-gold);
+            color: var(--accent-rosegold);
         }
 
         .search-results {
@@ -290,7 +292,7 @@
             width: 100%;
             height: 75vh;
             min-height: 500px;
-            background: linear-gradient(to bottom, rgba(11,12,14,0.3), rgba(11,12,14,0.95)), url('https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&q=80&w=1400') center/cover no-repeat;
+            background: linear-gradient(to bottom, rgba(43, 25, 44, 0.28), rgba(23, 19, 24, 0.9)), url('https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&q=80&w=1400') center/cover no-repeat;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -304,8 +306,12 @@
             font-size: 12px;
             letter-spacing: 4px;
             text-transform: uppercase;
-            color: var(--accent-gold);
+            color: var(--accent-rosegold);
             font-weight: 700;
+            background: rgba(23, 19, 24, 0.55);
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(244, 184, 160, 0.35);
         }
 
         .hero-title-main {
@@ -318,7 +324,7 @@
         }
 
         .shop-now-btn {
-            background: var(--accent-red);
+            background: var(--accent-berry);
             color: #fff;
             padding: 16px 40px;
             text-decoration: none;
@@ -328,14 +334,14 @@
             text-transform: uppercase;
             border-radius: 4px;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 20px rgba(217, 4, 4, 0.4);
+            box-shadow: 0 4px 20px rgba(225, 29, 116, 0.4);
             margin-top: 10px;
         }
 
         .shop-now-btn:hover {
-            background: var(--accent-gold);
-            color: #000;
-            box-shadow: 0 4px 25px rgba(229, 169, 60, 0.5);
+            background: var(--accent-rosegold);
+            color: #171318;
+            box-shadow: 0 4px 25px rgba(244, 184, 160, 0.45);
         }
 
         /* Section Title */
@@ -349,7 +355,7 @@
             color: var(--text-main);
         }
 
-        /* Slider for Latest Collection */
+        /* Slider for Black Friday Specials */
         .product-slider-container {
             padding: 0 6% 60px 6%;
             overflow-x: auto;
@@ -364,19 +370,21 @@
 
         .product-slider {
             display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
             gap: 30px;
-            width: max-content;
+            width: 100%;
         }
 
         /* Brand Story Section */
         .brand-story-section {
             padding: 70px 8%;
             text-align: center;
-            background: #111114;
+            background: var(--surface-soft);
             max-width: 850px;
             margin: 40px auto;
             border: 1px solid var(--border-color);
-            border-radius: 6px;
+            border-radius: 8px;
         }
 
         .brand-story-section h2 {
@@ -393,7 +401,7 @@
             font-weight: 500;
             letter-spacing: 2px;
             text-transform: uppercase;
-            color: var(--accent-gold);
+            color: var(--accent-rosegold);
             margin-bottom: 25px;
         }
 
@@ -407,7 +415,7 @@
         .hero-banner-img-2 {
             width: 100%;
             height: 550px;
-            background: linear-gradient(to bottom, rgba(11,12,14,0.3), rgba(11,12,14,0.85)), url('https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&q=80&w=1200') center/cover no-repeat;
+            background: linear-gradient(to bottom, rgba(43, 25, 44, 0.25), rgba(23, 19, 24, 0.85)), url('https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&q=80&w=1200') center/cover no-repeat;
             margin-bottom: 40px;
         }
 
@@ -458,7 +466,7 @@
             border: none;
             font-size: 13px;
             font-weight: 600;
-            color: var(--accent-gold);
+            color: var(--accent-rosegold);
             cursor: pointer;
             text-decoration: underline;
         }
@@ -470,9 +478,9 @@
             right: -400px;
             width: 350px;
             height: 100%;
-            background: #111114;
+            background: var(--surface-soft);
             z-index: 2200;
-            box-shadow: -5px 0 25px rgba(0,0,0,0.5);
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.45);
             transition: 0.35s ease;
             display: flex;
             flex-direction: column;
@@ -514,7 +522,7 @@
             border-radius: 4px;
             font-size: 14px;
             outline: none;
-            background: #0b0c0e;
+            background: var(--bg-color);
             color: var(--text-main);
         }
 
@@ -526,7 +534,7 @@
 
         .apply-filter-btn {
             width: 100%;
-            background: var(--accent-red);
+            background: var(--accent-berry);
             color: #fff;
             border: none;
             padding: 14px;
@@ -554,19 +562,17 @@
         .product-card {
             cursor: pointer;
             text-align: left;
-            width: 100%;
+            width: 280px;
         }
 
-        .product-slider-container .product-card {
-            width: 280px;
-            scroll-snap-align: start;
-            flex-shrink: 0;
+        .product-grid .product-card {
+            width: 100%;
         }
 
         .product-img-box {
             background-color: var(--card-bg);
             aspect-ratio: 3 / 4;
-            border-radius: 4px;
+            border-radius: 6px;
             overflow: hidden;
             margin-bottom: 12px;
             border: 1px solid var(--border-color);
@@ -578,7 +584,7 @@
             position: absolute;
             top: 10px;
             left: 10px;
-            background: var(--accent-red);
+            background: var(--accent-berry);
             color: #fff;
             font-size: 9px;
             font-weight: 700;
@@ -586,7 +592,7 @@
             border-radius: 2px;
             text-transform: uppercase;
             letter-spacing: 1px;
-            box-shadow: 0 2px 8px rgba(217, 4, 4, 0.4);
+            box-shadow: 0 2px 8px rgba(225, 29, 116, 0.4);
             z-index: 2;
         }
 
@@ -595,9 +601,9 @@
             position: absolute;
             top: 10px;
             right: 10px;
-            background: #27272a;
-            color: #e4e4e7;
-            border: 1px solid #3f3f46;
+            background: #362b3b;
+            color: var(--accent-blush);
+            border: 1px solid #4e3e54;
             font-size: 9px;
             font-weight: 700;
             padding: 3px 8px;
@@ -609,11 +615,11 @@
 
         .product-card.out-of-stock .product-img-box img {
             opacity: 0.42;
-            filter: grayscale(40%);
+            filter: grayscale(35%);
         }
 
         .product-card:hover .product-img-box {
-            border-color: var(--accent-gold);
+            border-color: var(--accent-rosegold);
         }
 
         .product-img-box img {
@@ -636,7 +642,7 @@
 
         .product-price {
             font-size: 13px;
-            color: var(--accent-gold);
+            color: var(--accent-rosegold);
             display: flex;
             gap: 10px;
             align-items: center;
@@ -657,7 +663,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.85);
+            background: rgba(10, 7, 11, 0.82);
             backdrop-filter: blur(4px);
             display: flex;
             justify-content: center;
@@ -674,14 +680,14 @@
         }
 
         .modal-box {
-            background: #141417;
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
             width: 90%;
             max-width: 460px;
             max-height: 90vh;
             overflow-y: auto;
             padding: 28px;
-            border-radius: 6px;
+            border-radius: 8px;
             position: relative;
         }
 
@@ -698,7 +704,7 @@
         }
 
         .modal-close-btn:hover {
-            color: var(--accent-gold);
+            color: var(--accent-rosegold);
         }
 
         .modal-img {
@@ -723,7 +729,7 @@
 
         .modal-title-price p {
             font-size: 15px;
-            color: var(--accent-gold);
+            color: var(--accent-rosegold);
             font-weight: 600;
         }
 
@@ -743,7 +749,7 @@
             width: 100%;
             padding: 10px 14px;
             border: 1px solid var(--border-color);
-            background: #0b0c0e;
+            background: var(--bg-color);
             color: var(--text-main);
             font-size: 14px;
             border-radius: 4px;
@@ -768,7 +774,7 @@
 
         .add-to-cart-btn {
             width: 100%;
-            background: var(--accent-red);
+            background: var(--accent-berry);
             color: #fff;
             border: none;
             padding: 14px;
@@ -787,8 +793,8 @@
         }
 
         .add-to-cart-btn:disabled {
-            background: #27272a;
-            color: #71717a;
+            background: #332938;
+            color: #8c7b94;
             cursor: not-allowed;
         }
 
@@ -799,9 +805,9 @@
             right: -400px;
             width: 380px;
             height: 100%;
-            background: #111114;
+            background: var(--surface-soft);
             z-index: 1200;
-            box-shadow: -5px 0 25px rgba(0,0,0,0.5);
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.45);
             transition: 0.35s ease;
             display: flex;
             flex-direction: column;
@@ -849,7 +855,7 @@
         .cart-footer {
             padding: 20px;
             border-top: 1px solid var(--border-color);
-            background: #0b0c0e;
+            background: var(--bg-color);
         }
 
         /* Cart Promo Code & Totals */
@@ -867,12 +873,12 @@
             font-size: 13px;
             text-transform: uppercase;
             outline: none;
-            background: #141417;
+            background: var(--card-bg);
             color: var(--text-main);
         }
 
         .coupon-box button {
-            background: var(--accent-red);
+            background: var(--accent-berry);
             color: #fff;
             border: none;
             padding: 10px 16px;
@@ -896,11 +902,11 @@
         }
 
         .coupon-status-msg.success {
-            color: #4ade80;
+            color: #6ee7b7;
         }
 
         .coupon-status-msg.error {
-            color: #f87171;
+            color: #fda4af;
         }
 
         .cart-summary {
@@ -918,14 +924,14 @@
         }
 
         .cart-summary-row.discount-row {
-            color: #4ade80;
+            color: #6ee7b7;
             font-weight: 500;
         }
 
         .cart-summary-row.total-row {
             font-size: 15px;
             font-weight: 700;
-            color: var(--accent-gold);
+            color: var(--accent-rosegold);
             border-top: 1px solid var(--border-color);
             padding-top: 8px;
             margin-top: 8px;
@@ -953,10 +959,10 @@
 
         /* Luxury VIP Club & Lead Generation Section */
         .vip-discount-section {
-            background: linear-gradient(135deg, #141417 0%, #0d0e12 100%);
+            background: linear-gradient(135deg, #241c27 0%, #19141b 100%);
             padding: 80px 6%;
             text-align: center;
-            border-top: 1px solid rgba(229, 169, 60, 0.2);
+            border-top: 1px solid rgba(244, 184, 160, 0.25);
             border-bottom: 1px solid var(--border-color);
             position: relative;
             overflow: hidden;
@@ -968,9 +974,9 @@
             top: -50px;
             left: 50%;
             transform: translateX(-50%);
-            width: 300px;
-            height: 100px;
-            background: radial-gradient(circle, rgba(229,169,60,0.15) 0%, transparent 70%);
+            width: 320px;
+            height: 110px;
+            background: radial-gradient(circle, rgba(244, 184, 160, 0.2) 0%, transparent 70%);
             z-index: 1;
         }
 
@@ -983,9 +989,9 @@
 
         .vip-badge-tag {
             display: inline-block;
-            background: rgba(229, 169, 60, 0.1);
-            color: var(--accent-gold);
-            border: 1px solid rgba(229, 169, 60, 0.3);
+            background: rgba(244, 184, 160, 0.14);
+            color: var(--accent-rosegold);
+            border: 1px solid rgba(244, 184, 160, 0.35);
             padding: 6px 16px;
             border-radius: 20px;
             font-size: 11px;
@@ -1022,22 +1028,22 @@
         .vip-form input {
             flex: 1;
             padding: 14px 18px;
-            border: 1px solid rgba(229, 169, 60, 0.3);
+            border: 1px solid rgba(244, 184, 160, 0.35);
             border-radius: 4px;
             font-size: 14px;
             outline: none;
-            background: #0b0c0e;
+            background: var(--bg-color);
             color: var(--text-main);
             transition: border-color 0.2s;
         }
 
         .vip-form input:focus {
-            border-color: var(--accent-gold);
+            border-color: var(--accent-rosegold);
         }
 
         .vip-form button {
-            background: var(--accent-gold);
-            color: #0b0c0e;
+            background: var(--accent-rosegold);
+            color: #171318;
             border: none;
             padding: 14px 26px;
             font-size: 12px;
@@ -1051,15 +1057,15 @@
         }
 
         .vip-form button:hover {
-            background: #fff;
-            box-shadow: 0 0 15px rgba(229,169,60,0.4);
+            background: var(--accent-blush);
+            box-shadow: 0 0 15px rgba(244, 184, 160, 0.4);
         }
 
         .vip-success-box {
             margin-top: 25px;
             padding: 18px;
-            background: rgba(74, 222, 128, 0.08);
-            border: 1px solid rgba(74, 222, 128, 0.3);
+            background: rgba(110, 231, 183, 0.1);
+            border: 1px solid rgba(110, 231, 183, 0.35);
             color: var(--text-main);
             font-size: 14px;
             border-radius: 4px;
@@ -1068,7 +1074,7 @@
         }
 
         .vip-success-box strong {
-            color: #4ade80;
+            color: #6ee7b7;
             letter-spacing: 1px;
         }
 
@@ -1082,7 +1088,7 @@
             border-top: 1px solid var(--border-color);
             padding: 40px 6%;
             text-align: center;
-            background: #09090b;
+            background: #120e13;
         }
 
         .footer-content {
@@ -1107,7 +1113,7 @@
         }
 
         .footer-socials a:hover {
-            color: var(--accent-gold);
+            color: var(--accent-rosegold);
         }
 
         /* Responsive */
@@ -1151,7 +1157,7 @@
         </div>
     </header>
 
-    <!-- Drawer Menu -->
+    <!-- Drawer Menu (Vetëm markat që kemi produkte gjendje) -->
     <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
     <div class="drawer" id="sideDrawer">
         <div class="drawer-header">
@@ -1160,14 +1166,11 @@
         <ul class="drawer-links">
             <li><a href="#" onclick="goHome(); toggleDrawer();">Home</a></li>
             <li><a href="#" onclick="openCatalog('all'); toggleDrawer();">All Products</a></li>
-            <li><a href="#" onclick="openCatalog('New Balance'); toggleDrawer();">New Balance</a></li>
-            <li><a href="#" onclick="openCatalog('Adidas'); toggleDrawer();">Adidas</a></li>
-            <li><a href="#" onclick="openCatalog('Nike'); toggleDrawer();">Nike</a></li>
-            <li><a href="#" onclick="openCatalog('Jordan'); toggleDrawer();">Jordan</a></li>
-            <li><a href="#" onclick="openCatalog('Puma'); toggleDrawer();">Puma</a></li>
-            <li><a href="#" onclick="openCatalog('Asics'); toggleDrawer();">Asics</a></li>
-            <li><a href="#" onclick="openCatalog('MiuMiu'); toggleDrawer();">MiuMiu</a></li>
             <li><a href="#" onclick="openCatalog('UGG'); toggleDrawer();">UGG</a></li>
+            <li><a href="#" onclick="openCatalog('Nike'); toggleDrawer();">Nike</a></li>
+            <li><a href="#" onclick="openCatalog('Adidas'); toggleDrawer();">Adidas</a></li>
+            <li><a href="#" onclick="openCatalog('Jordan'); toggleDrawer();">Jordan</a></li>
+            <li><a href="#" onclick="openCatalog('New Balance'); toggleDrawer();">New Balance</a></li>
         </ul>
     </div>
 
@@ -1182,7 +1185,7 @@
             <input type="text" id="searchInput" placeholder="Kërko produkt..." oninput="handleSearch(this.value)">
         </div>
         <div class="search-results" id="searchResults">
-            <p style="color: #888; text-align: center; margin-top: 30px; font-size: 14px;">Shkruani emrin e produktit për të kërkuar...</p>
+            <p style="color: #b8aab5; text-align: center; margin-top: 30px; font-size: 14px;">Shkruani emrin e produktit për të kërkuar...</p>
         </div>
     </div>
 
@@ -1194,7 +1197,7 @@
             <button class="drawer-close" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="cart-body" id="cartBody">
-            <p style="color: #888; font-size: 13px; text-align: center; margin-top: 40px;">Shporta është boshe.</p>
+            <p style="color: #b8aab5; font-size: 13px; text-align: center; margin-top: 40px;">Shporta është boshe.</p>
         </div>
         <div class="cart-footer" id="cartFooter" style="display: none;">
             <!-- Kodi i Uljes -->
@@ -1252,160 +1255,15 @@
 
         <div class="section-title">Black Friday Specials</div>
 
+        <!-- Vetëm modelet UGG Tazz me ngjyrat përkatëse -->
         <div class="product-slider-container">
             <div class="product-slider" id="homeSlider">
-                <!-- UGGs -->
-                <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low Brown', 'ALL 2,900.00', 'Images1/ugglow1.jpeg', false)">
-                    <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
-                        <img src="Images1/ugglow1.jpeg" alt="UGG Low Brown">
-                    </div>
-                    <div class="product-name">UGG Low Brown</div>
-                    <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
-                </div>
-
-                <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low Dark Brown', 'ALL 2,900.00', 'Images1/ugglow2.jpeg', false)">
-                    <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
-                        <img src="Images1/ugglow2.jpeg" alt="UGG Low Dark Brown">
-                    </div>
-                    <div class="product-name">UGG Low Dark Brown</div>
-                    <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
-                </div>
-
-                <!-- UGG Low Beige (OUT OF STOCK) -->
-                <div class="product-card out-of-stock" data-brand="UGG" data-price="2900" data-oos="true" onclick="openProductModal('UGG Low Beige', 'ALL 2,900.00', 'Images1/ugglow3.jpeg', true)">
-                    <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
-                        <span class="oos-badge">OUT OF STOCK</span>
-                        <img src="Images1/ugglow3.jpeg" alt="UGG Low Beige">
-                    </div>
-                    <div class="product-name">UGG Low Beige</div>
-                    <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
-                </div>
-
-                <!-- Nike Air Force (2,500 ALL) -->
-                <div class="product-card" data-brand="Nike" data-price="2500" data-oos="false" onclick="openProductModal('Nike AF1', 'ALL 2,500.00', 'Images1/nikeaf1.jpeg', false)">
-                    <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
-                        <img src="Images1/nikeaf1.jpeg" alt="Nike AF1">
-                    </div>
-                    <div class="product-name">Nike AF1</div>
-                    <div class="product-price">ALL 2,500.00 <span class="old-price">ALL 5,500.00</span></div>
-                </div>
-
-                <!-- Atlete të tjera -->
-                <div class="product-card" data-brand="Nike" data-price="3500" data-oos="false" onclick="openProductModal('Nike Dunk Burgunday', 'ALL 3,500.00', 'Images1/dunk2.jpeg', false)">
-                    <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
-                        <img src="Images1/dunk2.jpeg" alt="Nike Dunk Burgunday">
-                    </div>
-                    <div class="product-name">Nike Dunk Burgunday</div>
-                    <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
-                </div>
-
-                <!-- Adidas Spezial-Brown (OUT OF STOCK) -->
-                <div class="product-card out-of-stock" data-brand="Adidas" data-price="3500" data-oos="true" onclick="openProductModal('Adidas Spezial-Brown', 'ALL 3,500.00', 'Images1/adidas2.jpeg', true)">
-                    <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
-                        <span class="oos-badge">OUT OF STOCK</span>
-                        <img src="Images1/adidas2.jpeg" alt="Adidas Spezial-Brown">
-                    </div>
-                    <div class="product-name">Adidas Spezial-Brown</div>
-                    <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
-                </div>
-
-                <div class="product-card" data-brand="Jordan" data-price="3500" data-oos="false" onclick="openProductModal('Jordan 1- Black', 'ALL 3,500.00', 'Images1/Jordan2.jpeg', false)">
-                    <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
-                        <img src="Images1/Jordan2.jpeg" alt="Jordan 1- Black">
-                    </div>
-                    <div class="product-name">Jordan 1- Black</div>
-                    <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
-                </div>
-
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Dark Brown', 'ALL 2,900.00', 'Images1/ugg3.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">BLACK FRIDAY</span>
                         <img src="Images1/ugg3.jpeg" alt="UGG Tazz - Dark Brown">
                     </div>
                     <div class="product-name">UGG Tazz - Dark Brown</div>
-                    <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
-                </div>
-
-                <div class="product-card" data-brand="New Balance" data-price="3500" data-oos="false" onclick="openProductModal('New Balance 1', 'ALL 3,500.00', 'Images1/newbalance2.jpeg', false)">
-                    <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
-                        <img src="Images1/newbalance2.jpeg" alt="New Balance 1">
-                    </div>
-                    <div class="product-name">New Balance 1</div>
-                    <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 9,500.00</span></div>
-                </div>
-
-                <!-- Adidas Spezial-Dark Blue (OUT OF STOCK) -->
-                <div class="product-card out-of-stock" data-brand="Adidas" data-price="3500" data-oos="true" onclick="openProductModal('Adidas Spezial-Dark Blue', 'ALL 3,500.00', 'Images1/adidas1.jpeg', true)">
-                    <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
-                        <span class="oos-badge">OUT OF STOCK</span>
-                        <img src="Images1/adidas1.jpeg" alt="Adidas Spezial-Dark Blue">
-                    </div>
-                    <div class="product-name">Adidas Spezial-Dark Blue</div>
-                    <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
-                </div>
-
-                <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Beige', 'ALL 2,900.00', 'Images1/uggll1.jpeg', false)">
-                    <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
-                        <img src="Images1/uggll1.jpeg" alt="UGG Beige">
-                    </div>
-                    <div class="product-name">UGG Beige</div>
-                    <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
-                </div>
-
-                <div class="product-card" data-brand="Nike" data-price="3500" data-oos="false" onclick="openProductModal('Nike Dunk White', 'ALL 3,500.00', 'Images1/dunk1.jpeg', false)">
-                    <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
-                        <img src="Images1/dunk1.jpeg" alt="Nike Dunk White">
-                    </div>
-                    <div class="product-name">Nike Dunk White</div>
-                    <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
-                </div>
-
-                <div class="product-card" data-brand="Jordan" data-price="3500" data-oos="false" onclick="openProductModal('Jordan 1-Skye Blue', 'ALL 3,500.00', 'Images1/Jordan1.jpeg', false)">
-                    <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
-                        <img src="Images1/Jordan1.jpeg" alt="Jordan 1-Skye Blue">
-                    </div>
-                    <div class="product-name">Jordan 1-Skye Blue</div>
-                    <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
-                </div>
-
-                <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Dark Brown', 'ALL 2,900.00', 'Images1/ugg1.jpeg', false)">
-                    <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
-                        <img src="Images1/ugg1.jpeg" alt="UGG Tazz - Dark Brown">
-                    </div>
-                    <div class="product-name">UGG Tazz - Dark Brown</div>
-                    <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
-                </div>
-
-                <!-- Adidas Spezial-Red (OUT OF STOCK) -->
-                <div class="product-card out-of-stock" data-brand="Adidas" data-price="3500" data-oos="true" onclick="openProductModal('Adidas Spezial-Red', 'ALL 3,500.00', 'Images1/adidas3.jpeg', true)">
-                    <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
-                        <span class="oos-badge">OUT OF STOCK</span>
-                        <img src="Images1/adidas3.jpeg" alt="Adidas Spezial-Red">
-                    </div>
-                    <div class="product-name">Adidas Spezial-Red</div>
-                    <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
-                </div>
-
-                <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Brown', 'ALL 2,900.00', 'Images1/uggll2.jpeg', false)">
-                    <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
-                        <img src="Images1/uggll2.jpeg" alt="UGG Brown">
-                    </div>
-                    <div class="product-name">UGG Brown</div>
                     <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
                 </div>
 
@@ -1418,15 +1276,6 @@
                     <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
                 </div>
 
-                <div class="product-card" data-brand="Nike" data-price="3500" data-oos="false" onclick="openProductModal('Nike Dunk Pink', 'ALL 3,500.00', 'Images1/dunk3.jpeg', false)">
-                    <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
-                        <img src="Images1/dunk3.jpeg" alt="Nike Dunk Pink">
-                    </div>
-                    <div class="product-name">Nike Dunk Pink</div>
-                    <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
-                </div>
-
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Brown', 'ALL 2,900.00', 'Images1/ugg4.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">BLACK FRIDAY</span>
@@ -1435,6 +1284,187 @@
                     <div class="product-name">UGG Tazz - Brown</div>
                     <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
                 </div>
+            </div>
+        </div>
+
+        <!-- Katalogu i plotë i produkteve të dyqanit (përdoret për All Products, marka dhe kërkim) -->
+        <div id="allProductsSource" style="display: none;">
+            <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low Brown', 'ALL 2,900.00', 'Images1/ugglow1.jpeg', false)">
+                <div class="product-img-box">
+                    <span class="bf-card-badge">BLACK FRIDAY</span>
+                    <img src="Images1/ugglow1.jpeg" alt="UGG Low Brown">
+                </div>
+                <div class="product-name">UGG Low Brown</div>
+                <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
+            </div>
+
+            <!-- UGG Low Dark Brown (OUT OF STOCK) -->
+            <div class="product-card out-of-stock" data-brand="UGG" data-price="2900" data-oos="true" onclick="openProductModal('UGG Low Dark Brown', 'ALL 2,900.00', 'Images1/ugglow2.jpeg', true)">
+                <div class="product-img-box">
+                    <span class="bf-card-badge">BLACK FRIDAY</span>
+                    <span class="oos-badge">OUT OF STOCK</span>
+                    <img src="Images1/ugglow2.jpeg" alt="UGG Low Dark Brown">
+                </div>
+                <div class="product-name">UGG Low Dark Brown</div>
+                <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
+            </div>
+
+            <!-- UGG Low Beige (IN STOCK) -->
+            <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low Beige', 'ALL 2,900.00', 'Images1/ugglow3.jpeg', false)">
+                <div class="product-img-box">
+                    <span class="bf-card-badge">BLACK FRIDAY</span>
+                    <img src="Images1/ugglow3.jpeg" alt="UGG Low Beige">
+                </div>
+                <div class="product-name">UGG Low Beige</div>
+                <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
+            </div>
+
+            <!-- Nike Air Force (3,000 ALL) -->
+            <div class="product-card" data-brand="Nike" data-price="3000" data-oos="false" onclick="openProductModal('Nike AF1', 'ALL 3,000.00', 'Images1/nikeaf1.jpeg', false)">
+                <div class="product-img-box">
+                    <span class="bf-card-badge">BLACK FRIDAY</span>
+                    <img src="Images1/nikeaf1.jpeg" alt="Nike AF1">
+                </div>
+                <div class="product-name">Nike AF1</div>
+                <div class="product-price">ALL 3,000.00 <span class="old-price">ALL 5,500.00</span></div>
+            </div>
+
+            <div class="product-card" data-brand="Nike" data-price="3500" data-oos="false" onclick="openProductModal('Nike Dunk Burgunday', 'ALL 3,500.00', 'Images1/dunk2.jpeg', false)">
+                <div class="product-img-box">
+                    <span class="bf-card-badge">BLACK FRIDAY</span>
+                    <img src="Images1/dunk2.jpeg" alt="Nike Dunk Burgunday">
+                </div>
+                <div class="product-name">Nike Dunk Burgunday</div>
+                <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
+            </div>
+
+            <div class="product-card out-of-stock" data-brand="Adidas" data-price="3500" data-oos="true" onclick="openProductModal('Adidas Spezial-Brown', 'ALL 3,500.00', 'Images1/adidas2.jpeg', true)">
+                <div class="product-img-box">
+                    <span class="bf-card-badge">BLACK FRIDAY</span>
+                    <span class="oos-badge">OUT OF STOCK</span>
+                    <img src="Images1/adidas2.jpeg" alt="Adidas Spezial-Brown">
+                </div>
+                <div class="product-name">Adidas Spezial-Brown</div>
+                <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
+            </div>
+
+            <div class="product-card" data-brand="Jordan" data-price="3500" data-oos="false" onclick="openProductModal('Jordan 1- Black', 'ALL 3,500.00', 'Images1/Jordan2.jpeg', false)">
+                <div class="product-img-box">
+                    <span class="bf-card-badge">BLACK FRIDAY</span>
+                    <img src="Images1/Jordan2.jpeg" alt="Jordan 1- Black">
+                </div>
+                <div class="product-name">Jordan 1- Black</div>
+                <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
+            </div>
+
+            <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Dark Brown', 'ALL 2,900.00', 'Images1/ugg3.jpeg', false)">
+                <div class="product-img-box">
+                    <span class="bf-card-badge">BLACK FRIDAY</span>
+                    <img src="Images1/ugg3.jpeg" alt="UGG Tazz - Dark Brown">
+                </div>
+                <div class="product-name">UGG Tazz - Dark Brown</div>
+                <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
+            </div>
+
+            <div class="product-card" data-brand="New Balance" data-price="3500" data-oos="false" onclick="openProductModal('New Balance 1', 'ALL 3,500.00', 'Images1/newbalance2.jpeg', false)">
+                <div class="product-img-box">
+                    <span class="bf-card-badge">BLACK FRIDAY</span>
+                    <img src="Images1/newbalance2.jpeg" alt="New Balance 1">
+                </div>
+                <div class="product-name">New Balance 1</div>
+                <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 9,500.00</span></div>
+            </div>
+
+            <div class="product-card out-of-stock" data-brand="Adidas" data-price="3500" data-oos="true" onclick="openProductModal('Adidas Spezial-Dark Blue', 'ALL 3,500.00', 'Images1/adidas1.jpeg', true)">
+                <div class="product-img-box">
+                    <span class="bf-card-badge">BLACK FRIDAY</span>
+                    <span class="oos-badge">OUT OF STOCK</span>
+                    <img src="Images1/adidas1.jpeg" alt="Adidas Spezial-Dark Blue">
+                </div>
+                <div class="product-name">Adidas Spezial-Dark Blue</div>
+                <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
+            </div>
+
+            <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Beige', 'ALL 2,900.00', 'Images1/uggll1.jpeg', false)">
+                <div class="product-img-box">
+                    <span class="bf-card-badge">BLACK FRIDAY</span>
+                    <img src="Images1/uggll1.jpeg" alt="UGG Beige">
+                </div>
+                <div class="product-name">UGG Beige</div>
+                <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
+            </div>
+
+            <div class="product-card" data-brand="Nike" data-price="3500" data-oos="false" onclick="openProductModal('Nike Dunk White', 'ALL 3,500.00', 'Images1/dunk1.jpeg', false)">
+                <div class="product-img-box">
+                    <span class="bf-card-badge">BLACK FRIDAY</span>
+                    <img src="Images1/dunk1.jpeg" alt="Nike Dunk White">
+                </div>
+                <div class="product-name">Nike Dunk White</div>
+                <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
+            </div>
+
+            <div class="product-card" data-brand="Jordan" data-price="3500" data-oos="false" onclick="openProductModal('Jordan 1-Skye Blue', 'ALL 3,500.00', 'Images1/Jordan1.jpeg', false)">
+                <div class="product-img-box">
+                    <span class="bf-card-badge">BLACK FRIDAY</span>
+                    <img src="Images1/Jordan1.jpeg" alt="Jordan 1-Skye Blue">
+                </div>
+                <div class="product-name">Jordan 1-Skye Blue</div>
+                <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
+            </div>
+
+            <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Dark Brown', 'ALL 2,900.00', 'Images1/ugg1.jpeg', false)">
+                <div class="product-img-box">
+                    <span class="bf-card-badge">BLACK FRIDAY</span>
+                    <img src="Images1/ugg1.jpeg" alt="UGG Tazz - Dark Brown">
+                </div>
+                <div class="product-name">UGG Tazz - Dark Brown</div>
+                <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
+            </div>
+
+            <div class="product-card out-of-stock" data-brand="Adidas" data-price="3500" data-oos="true" onclick="openProductModal('Adidas Spezial-Red', 'ALL 3,500.00', 'Images1/adidas3.jpeg', true)">
+                <div class="product-img-box">
+                    <span class="bf-card-badge">BLACK FRIDAY</span>
+                    <span class="oos-badge">OUT OF STOCK</span>
+                    <img src="Images1/adidas3.jpeg" alt="Adidas Spezial-Red">
+                </div>
+                <div class="product-name">Adidas Spezial-Red</div>
+                <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
+            </div>
+
+            <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Brown', 'ALL 2,900.00', 'Images1/uggll2.jpeg', false)">
+                <div class="product-img-box">
+                    <span class="bf-card-badge">BLACK FRIDAY</span>
+                    <img src="Images1/uggll2.jpeg" alt="UGG Brown">
+                </div>
+                <div class="product-name">UGG Brown</div>
+                <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
+            </div>
+
+            <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Black', 'ALL 2,900.00', 'Images1/ugg2.jpeg', false)">
+                <div class="product-img-box">
+                    <span class="bf-card-badge">BLACK FRIDAY</span>
+                    <img src="Images1/ugg2.jpeg" alt="UGG Tazz - Black">
+                </div>
+                <div class="product-name">UGG Tazz - Black</div>
+                <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
+            </div>
+
+            <div class="product-card" data-brand="Nike" data-price="3500" data-oos="false" onclick="openProductModal('Nike Dunk Pink', 'ALL 3,500.00', 'Images1/dunk3.jpeg', false)">
+                <div class="product-img-box">
+                    <span class="bf-card-badge">BLACK FRIDAY</span>
+                    <img src="Images1/dunk3.jpeg" alt="Nike Dunk Pink">
+                </div>
+                <div class="product-name">Nike Dunk Pink</div>
+                <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
+            </div>
+
+            <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Brown', 'ALL 2,900.00', 'Images1/ugg4.jpeg', false)">
+                <div class="product-img-box">
+                    <span class="bf-card-badge">BLACK FRIDAY</span>
+                    <img src="Images1/ugg4.jpeg" alt="UGG Tazz - Brown">
+                </div>
+                <div class="product-name">UGG Tazz - Brown</div>
+                <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
             </div>
         </div>
              
@@ -1610,7 +1640,7 @@
         function renderCatalogProducts() {
             const catalogGrid = document.getElementById('catalogGrid');
             const productCount = document.getElementById('productCount');
-            const allCards = Array.from(document.querySelectorAll('#homeSlider .product-card'));
+            const allCards = Array.from(document.querySelectorAll('#allProductsSource .product-card'));
             
             const sortVal = document.getElementById('sortSelect').value;
             const minP = parseFloat(document.getElementById('minPrice').value) || 0;
@@ -1646,10 +1676,10 @@
 
         function handleSearch(query) {
             const resultsContainer = document.getElementById('searchResults');
-            const allCards = document.querySelectorAll('#homeSlider .product-card');
+            const allCards = document.querySelectorAll('#allProductsSource .product-card');
             
             if(!query.trim()) {
-                resultsContainer.innerHTML = '<p style="color: #888; text-align: center; margin-top: 30px; font-size: 14px;">Shkruani emrin e produktit për të kërkuar...</p>';
+                resultsContainer.innerHTML = '<p style="color: #b8aab5; text-align: center; margin-top: 30px; font-size: 14px;">Shkruani emrin e produktit për të kërkuar...</p>';
                 return;
             }
 
@@ -1667,15 +1697,15 @@
                         <div class="search-result-item" onclick="toggleSearch(); openProductModal('${name}', '${price}', '${img}', ${isOos})">
                             <img src="${img}" alt="${name}" style="${isOos ? 'opacity: 0.45;' : ''}">
                             <div>
-                                <h4 style="font-size: 14px; font-weight: 500;">${name} ${isOos ? '<span style="color:#f87171; font-size:11px; margin-left:6px;">(Out of Stock)</span>' : ''}</h4>
-                                <p style="font-size: 12px; color: var(--accent-gold);">${price}</p>
+                                <h4 style="font-size: 14px; font-weight: 500;">${name} ${isOos ? '<span style="color:#fda4af; font-size:11px; margin-left:6px;">(Out of Stock)</span>' : ''}</h4>
+                                <p style="font-size: 12px; color: var(--accent-rosegold);">${price}</p>
                             </div>
                         </div>
                     `;
                 }
             });
 
-            resultsContainer.innerHTML = html || '<p style="color: #888; text-align: center; margin-top: 30px; font-size: 14px;">Nuk u gjet asnjë produkt.</p>';
+            resultsContainer.innerHTML = html || '<p style="color: #b8aab5; text-align: center; margin-top: 30px; font-size: 14px;">Nuk u gjet asnjë produkt.</p>';
         }
 
         function openProductModal(title, priceFull, imgSrc, isOutOfStock = false) {
@@ -1806,7 +1836,7 @@
             cartCount.innerText = totalItemsCount;
 
             if (cart.length === 0) {
-                cartBody.innerHTML = '<p style="color: #888; font-size: 13px; text-align: center; margin-top: 40px;">Shporta është boshe.</p>';
+                cartBody.innerHTML = '<p style="color: #b8aab5; font-size: 13px; text-align: center; margin-top: 40px;">Shporta është boshe.</p>';
                 cartFooter.style.display = 'none';
                 return;
             }
@@ -1824,9 +1854,9 @@
                         <div class="cart-item-info">
                             <h4>${item.title}</h4>
                             <p>Masa: ${item.size} | Sasia: ${item.quantity}</p>
-                            <p style="color: var(--accent-gold); font-weight:600;">${item.price}</p>
+                            <p style="color: var(--accent-rosegold); font-weight:600;">${item.price}</p>
                         </div>
-                        <i class="fa-solid fa-trash" style="cursor: pointer; color: #71717a; font-size: 14px;" onclick="removeFromCart(${index})"></i>
+                        <i class="fa-solid fa-trash" style="cursor: pointer; color: #b8aab5; font-size: 14px;" onclick="removeFromCart(${index})"></i>
                     </div>
                 `;
             });
@@ -1870,7 +1900,7 @@
 
             if (subtotal >= 10000) {
                 summaryHtml += `
-                    <div class="cart-summary-row" style="color: #4ade80; font-weight: 500;">
+                    <div class="cart-summary-row" style="color: #6ee7b7; font-weight: 500;">
                         <span>Transporti (Blerje mbi 10,000 ALL):</span>
                         <span>FALAS</span>
                     </div>
