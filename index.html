@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>eBOSS Brand - Black Friday Selection</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>eBOSS BRAND</title>
+
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -18,6 +21,7 @@
             --accent-rosegold: #b85d43;
             --accent-blush: #f6d5e2;
             --accent-hover: #b31257;
+            --smooth-ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         * {
@@ -46,34 +50,47 @@
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 2.5px;
-            padding: 10px 15px;
+            padding: 11px 15px;
             text-transform: uppercase;
             border-bottom: 1px solid var(--border-color);
+            transition: transform 0.45s var(--smooth-ease), opacity 0.4s ease, padding 0.45s var(--smooth-ease);
         }
 
-        /* Header */
+        /* Header with smooth reveal/hide on scroll */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px 6%;
-            background: rgba(253, 247, 248, 0.94);
-            backdrop-filter: blur(10px);
+            padding: 18px 6%;
+            background: rgba(253, 247, 248, 0.92);
+            backdrop-filter: blur(12px);
             position: sticky;
             top: 0;
             z-index: 100;
             border-bottom: 1px solid var(--border-color);
+            transition: transform 0.45s var(--smooth-ease), background 0.35s ease, box-shadow 0.35s ease, padding 0.35s var(--smooth-ease);
+        }
+
+        header.scrolled {
+            background: rgba(255, 250, 252, 0.97);
+            box-shadow: 0 8px 28px rgba(35, 25, 33, 0.08);
+            padding: 15px 6%;
+        }
+
+        header.header-hidden {
+            transform: translateY(-100%);
         }
 
         .menu-icon {
             font-size: 20px;
             cursor: pointer;
             color: var(--text-main);
-            transition: color 0.2s;
+            transition: color 0.25s ease, transform 0.25s ease;
         }
 
         .menu-icon:hover {
             color: var(--accent-berry);
+            transform: scale(1.06);
         }
 
         .header-right {
@@ -87,11 +104,12 @@
             cursor: pointer;
             position: relative;
             color: var(--text-main);
-            transition: color 0.2s;
+            transition: color 0.25s ease, transform 0.25s ease;
         }
 
         .search-icon:hover, .cart-icon:hover {
             color: var(--accent-berry);
+            transform: scale(1.06);
         }
 
         .cart-count {
@@ -110,42 +128,24 @@
             justify-content: center;
         }
 
-        /* Custom Script + Monogram Logo */
+        /* Bold BOSS-inspired Logo */
         .logo {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 5.5px;
+            text-transform: uppercase;
             text-decoration: none;
             color: var(--text-main);
-            line-height: 1;
+            transition: letter-spacing 0.3s var(--smooth-ease), color 0.3s ease;
         }
 
-        .logo-monogram {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-weight: 700;
-            font-size: 13px;
+        .logo:hover {
+            letter-spacing: 6.2px;
+        }
+
+        .logo span {
             color: var(--accent-berry);
-            background: var(--surface-soft);
-            border: 1px solid var(--border-color);
-            padding: 4px 7px;
-            border-radius: 999px;
-            letter-spacing: 0.5px;
-        }
-
-        .logo-script {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-weight: 700;
-            font-size: 31px;
-            letter-spacing: 0.5px;
-            color: var(--text-main);
-        }
-
-        .logo-script span {
-            color: var(--accent-berry);
-            font-style: normal;
-            font-weight: 700;
+            font-weight: 800;
         }
 
         /* Slide-out Menu (Drawer) */
@@ -319,8 +319,8 @@
         /* Full-Screen Hero Section */
         .hero-banner-img {
             width: 100%;
-            height: calc(100dvh - 102px);
-            min-height: 540px;
+            height: 100dvh;
+            min-height: 580px;
             background: linear-gradient(to bottom, rgba(35, 25, 33, 0.24), rgba(35, 25, 33, 0.68)), url('https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&q=80&w=1400') center/cover no-repeat;
             display: flex;
             flex-direction: column;
@@ -342,15 +342,17 @@
             padding: 6px 16px;
             border-radius: 20px;
             border: 1px solid rgba(255, 255, 255, 0.35);
+            transition: transform 0.5s var(--smooth-ease), opacity 0.5s ease;
         }
 
         .hero-title-main {
             font-size: clamp(34px, 5.5vw, 60px);
-            font-weight: 700;
-            letter-spacing: 3px;
+            font-weight: 800;
+            letter-spacing: 3.5px;
             text-transform: uppercase;
             color: #fff;
             margin-bottom: 4px;
+            transition: transform 0.6s var(--smooth-ease), opacity 0.6s ease;
         }
 
         .shop-now-btn {
@@ -363,7 +365,7 @@
             letter-spacing: 2.5px;
             text-transform: uppercase;
             border-radius: 4px;
-            transition: all 0.3s ease;
+            transition: all 0.35s var(--smooth-ease);
             box-shadow: 0 6px 20px rgba(214, 28, 108, 0.35);
             margin-top: 8px;
         }
@@ -371,15 +373,16 @@
         .shop-now-btn:hover {
             background: var(--card-bg);
             color: var(--accent-berry);
-            box-shadow: 0 6px 24px rgba(35, 25, 33, 0.22);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(35, 25, 33, 0.24);
         }
 
         .scroll-hint {
             position: absolute;
-            bottom: 22px;
+            bottom: 24px;
             left: 50%;
             transform: translateX(-50%);
-            color: rgba(255, 255, 255, 0.9);
+            color: rgba(255, 255, 255, 0.92);
             font-size: 11px;
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -388,19 +391,30 @@
             flex-direction: column;
             align-items: center;
             gap: 6px;
-            opacity: 0.9;
+            transition: opacity 0.35s ease, transform 0.35s var(--smooth-ease);
         }
 
-        /* Below-the-fold content revealed on scroll */
+        /* Smooth Scroll Reveal Animation */
         .below-hero-content {
             padding-top: 10px;
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(34px);
+            transition: opacity 0.75s var(--smooth-ease), transform 0.75s var(--smooth-ease);
+        }
+
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         /* Section Title */
         .section-title {
             text-align: center;
             font-size: 18px;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: 3.5px;
             text-transform: uppercase;
             margin: 64px 0 35px 0;
@@ -449,7 +463,7 @@
 
         .brand-story-section h2 {
             font-size: 26px;
-            font-weight: 600;
+            font-weight: 800;
             letter-spacing: 3px;
             text-transform: uppercase;
             margin-bottom: 10px;
@@ -504,7 +518,7 @@
 
         .catalog-main-title {
             font-size: 24px;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: 2px;
             text-transform: uppercase;
             color: var(--text-main);
@@ -640,7 +654,7 @@
             margin-bottom: 12px;
             border: 1px solid var(--border-color);
             box-shadow: 0 4px 16px rgba(35, 25, 33, 0.05);
-            transition: border-color 0.3s ease, transform 0.3s ease;
+            transition: border-color 0.3s ease, transform 0.35s var(--smooth-ease), box-shadow 0.35s var(--smooth-ease);
             position: relative;
         }
 
@@ -684,17 +698,18 @@
 
         .product-card:hover .product-img-box {
             border-color: var(--accent-berry);
+            box-shadow: 0 10px 24px rgba(35, 25, 33, 0.1);
         }
 
         .product-img-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.4s ease;
+            transition: transform 0.45s var(--smooth-ease);
         }
 
         .product-card:hover .product-img-box img {
-            transform: scale(1.03);
+            transform: scale(1.04);
         }
 
         .product-name {
@@ -1068,7 +1083,7 @@
 
         .vip-discount-section h2 {
             font-size: clamp(22px, 3.5vw, 30px);
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 2px;
             text-transform: uppercase;
             margin-bottom: 12px;
@@ -1184,13 +1199,14 @@
         /* Responsive */
         @media (max-width: 768px) {
             .hero-banner-img {
-                min-height: 480px;
+                min-height: 520px;
             }
             .hero-banner-img-2 {
                 height: 380px;
             }
-            .logo-script {
-                font-size: 27px;
+            .logo {
+                font-size: 20px;
+                letter-spacing: 4px;
             }
             .cart-drawer, .filter-drawer {
                 width: 100%;
@@ -1204,19 +1220,16 @@
 </head>
 <body>
 
-    <div class="top-announcement">
+    <div class="top-announcement" id="topAnnouncement">
         ✦ BLACK FRIDAY EXCLUSIVE EVENT — LIMITED TIME OFFERS ✦
     </div>
 
     <!-- Header -->
-    <header>
+    <header id="mainHeader">
         <div class="menu-icon" onclick="toggleDrawer()">
             <i class="fa-solid fa-bars"></i>
         </div>
-        <a href="#" class="logo" onclick="goHome(); return false;" aria-label="eBOSS Home">
-            <span class="logo-monogram">EB</span>
-            <span class="logo-script">eBOSS<span>.</span></span>
-        </a>
+        <a href="#" class="logo" onclick="goHome(); return false;">eBOSS<span>.</span></a>
         <div class="header-right">
             <div class="search-icon" onclick="toggleSearch()">
                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -1248,10 +1261,7 @@
     <!-- Search Modal -->
     <div class="search-modal" id="searchModal">
         <div class="search-top">
-            <a href="#" class="logo" onclick="toggleSearch(); return false;" aria-label="eBOSS Home">
-                <span class="logo-monogram">EB</span>
-                <span class="logo-script">eBOSS<span>.</span></span>
-            </a>
+            <a href="#" class="logo" onclick="toggleSearch(); return false;">eBOSS<span>.</span></a>
             <button class="drawer-close" onclick="toggleSearch()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="search-input-box">
@@ -1321,21 +1331,21 @@
 
     <!-- ================= 1. HOME VIEW ================= -->
     <div id="homeView" class="page-view active">
-        <div class="hero-banner-img">
-            <span class="hero-tag">BLACK FRIDAY COLLECTION 2026</span>
-            <h1 class="hero-title-main">Elegancë & Stil</h1>
+        <div class="hero-banner-img" id="heroBanner">
+            <span class="hero-tag" id="heroTag">BLACK FRIDAY COLLECTION 2026</span>
+            <h1 class="hero-title-main" id="heroTitle">Elegancë & Stil</h1>
             <a href="#black-friday-specials" class="shop-now-btn">Shop Collection</a>
-            <a href="#black-friday-specials" class="scroll-hint">
+            <a href="#black-friday-specials" class="scroll-hint" id="scrollHint">
                 <span>Scroll</span>
                 <i class="fa-solid fa-chevron-down"></i>
             </a>
         </div>
 
         <div class="below-hero-content" id="black-friday-specials">
-            <div class="section-title">Black Friday Specials</div>
+            <div class="section-title reveal-on-scroll">Black Friday Specials</div>
 
             <!-- Scroll horizontal me UGG Tazz dhe UGG Low në stok -->
-            <div class="product-slider-container">
+            <div class="product-slider-container reveal-on-scroll">
                 <div class="product-slider" id="homeSlider">
                     <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Dark Brown', 'ALL 2,900.00', 'Images1/ugg3.jpeg', false)">
                         <div class="product-img-box">
@@ -1565,13 +1575,13 @@
                 </div>
             </div>
                  
-            <div class="brand-story-section">
+            <div class="brand-story-section reveal-on-scroll">
                 <h2>eBOSS Brand</h2>
                 <h4>Designed for your everyday style</h4>
                 <p>eBOSS is built around carefully curated sneaker collections, designed for effortless everyday style and long-lasting comfort. Each pair is selected with attention to detail, quality and wearability. Our goal is to offer sneakers that feel as good as they look. We introduce new styles weekly, bringing you the latest releases and the most in-demand viral sneaker trends.</p>
             </div>
 
-            <div class="hero-banner-img-2"></div>
+            <div class="hero-banner-img-2 reveal-on-scroll"></div>
         </div>
     </div>
 
@@ -1632,7 +1642,7 @@
     </div>
 
     <!-- Luxury VIP Club & Lead Generation Section -->
-    <div class="vip-discount-section">
+    <div class="vip-discount-section reveal-on-scroll">
         <div class="vip-discount-container">
             <span class="vip-badge-tag"><i class="fa-solid fa-crown"></i> eBOSS VIP CLUB</span>
             <h2>Zbuloni Kodin Tuaj -10% Off</h2>
@@ -1667,14 +1677,83 @@
         let discountPercent = parseFloat(localStorage.getItem('eboss_discount')) || 0;
         let appliedCouponCode = localStorage.getItem('eboss_coupon_code') || '';
 
+        let lastScrollY = window.scrollY;
+
         window.addEventListener('DOMContentLoaded', () => {
             updateCartUI();
+            initScrollEffects();
             if (currentView === 'catalog') {
                 openCatalog(currentBrand, false);
             } else {
                 goHome(false);
             }
         });
+
+        function initScrollEffects() {
+            const header = document.getElementById('mainHeader');
+            const topBar = document.getElementById('topAnnouncement');
+            const heroTag = document.getElementById('heroTag');
+            const heroTitle = document.getElementById('heroTitle');
+            const scrollHint = document.getElementById('scrollHint');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -30px 0px'
+            });
+
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+
+            window.addEventListener('scroll', () => {
+                const currentY = window.scrollY;
+                const heroHeight = window.innerHeight || 700;
+
+                if (currentY > 24) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+
+                // Smoothly reveal/hide header when scrolling up/down past the hero
+                if (currentY > heroHeight * 0.65 && currentY > lastScrollY + 8) {
+                    header.classList.add('header-hidden');
+                    if (topBar) topBar.style.opacity = '0.35';
+                } else if (currentY < lastScrollY - 5 || currentY <= heroHeight * 0.65) {
+                    header.classList.remove('header-hidden');
+                    if (topBar) topBar.style.opacity = '1';
+                }
+
+                // Subtle hero parallax & fade while scrolling
+                const progress = Math.min(currentY / (heroHeight * 0.75), 1);
+                if (heroTag && heroTitle) {
+                    heroTag.style.transform = `translateY(${progress * -18}px)`;
+                    heroTag.style.opacity = `${1 - progress * 0.85}`;
+                    heroTitle.style.transform = `translateY(${progress * -24}px)`;
+                    heroTitle.style.opacity = `${1 - progress * 0.75}`;
+                }
+                if (scrollHint) {
+                    scrollHint.style.opacity = `${Math.max(0, 0.92 - progress * 1.4)}`;
+                }
+
+                lastScrollY = currentY;
+            }, { passive: true });
+        }
+
+        function revealVisibleElements() {
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.95) {
+                    el.classList.add('is-visible');
+                }
+            });
+        }
 
         function toggleDrawer() {
             document.getElementById('sideDrawer').classList.toggle('active');
@@ -1709,6 +1788,7 @@
             if(smooth) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
+            setTimeout(revealVisibleElements, 120);
         }
 
         function openCatalog(brand, smooth = true) {
@@ -1733,6 +1813,7 @@
             if(smooth) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
+            setTimeout(revealVisibleElements, 120);
         }
 
         function renderCatalogProducts() {
