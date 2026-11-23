@@ -11,16 +11,16 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-color: #fdf7f8;
-            --surface-soft: #fff2f6;
-            --text-main: #231921;
-            --text-muted: #6e5b68;
-            --border-color: #eedbe2;
+            --bg-color: #fbf7f5;
+            --surface-soft: #f5ece8;
+            --text-main: #241d20;
+            --text-muted: #6f6066;
+            --border-color: #e7d8d2;
             --card-bg: #ffffff;
-            --accent-berry: #d61c6c;
-            --accent-rosegold: #b85d43;
-            --accent-blush: #f6d5e2;
-            --accent-hover: #b31257;
+            --accent-berry: #9e5a63;
+            --accent-rosegold: #b88c65;
+            --accent-blush: #ecd8d2;
+            --accent-hover: #83464e;
             --smooth-ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
@@ -42,9 +42,9 @@
             overflow-x: hidden;
         }
 
-        /* Top Bar - Black Friday Light Feminine Banner */
+        /* Top Bar - Champagne & Nude Rose Black Friday Banner */
         .top-announcement {
-            background: linear-gradient(90deg, #fce7ef, #fae1eb, #fce7ef);
+            background: linear-gradient(90deg, #f3e6e1, #efe0d9, #f3e6e1);
             color: var(--accent-berry);
             text-align: center;
             font-size: 11px;
@@ -62,7 +62,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 18px 6%;
-            background: rgba(253, 247, 248, 0.92);
+            background: rgba(251, 247, 245, 0.94);
             backdrop-filter: blur(12px);
             position: sticky;
             top: 0;
@@ -72,8 +72,8 @@
         }
 
         header.scrolled {
-            background: rgba(255, 250, 252, 0.97);
-            box-shadow: 0 8px 28px rgba(35, 25, 33, 0.08);
+            background: rgba(255, 252, 250, 0.98);
+            box-shadow: 0 8px 28px rgba(36, 29, 32, 0.06);
             padding: 15px 6%;
         }
 
@@ -155,7 +155,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(35, 25, 33, 0.45);
+            background: rgba(36, 29, 32, 0.38);
             backdrop-filter: blur(3px);
             visibility: hidden;
             opacity: 0;
@@ -179,7 +179,7 @@
             z-index: 1100;
             display: flex;
             flex-direction: column;
-            box-shadow: 5px 0 25px rgba(35, 25, 33, 0.12);
+            box-shadow: 5px 0 25px rgba(36, 29, 32, 0.1);
             border-right: 1px solid var(--border-color);
         }
 
@@ -235,7 +235,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(253, 247, 248, 0.98);
+            background: rgba(251, 247, 245, 0.98);
             z-index: 2500;
             display: flex;
             flex-direction: column;
@@ -316,12 +316,12 @@
             display: block;
         }
 
-        /* Full-Screen Hero Section */
+        /* Full-Screen Hero Section with Warm Champagne/Nude Harmony */
         .hero-banner-img {
             width: 100%;
             height: 100dvh;
             min-height: 580px;
-            background: linear-gradient(to bottom, rgba(35, 25, 33, 0.24), rgba(35, 25, 33, 0.68)), url('https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&q=80&w=1400') center/cover no-repeat;
+            background: linear-gradient(to bottom, rgba(251, 247, 245, 0.16), rgba(45, 31, 35, 0.56)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=1400') center/cover no-repeat;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -338,10 +338,10 @@
             text-transform: uppercase;
             color: #fff;
             font-weight: 700;
-            background: rgba(214, 28, 108, 0.88);
+            background: rgba(158, 90, 99, 0.9);
             padding: 6px 16px;
             border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.45);
             transition: transform 0.5s var(--smooth-ease), opacity 0.5s ease;
         }
 
@@ -351,6 +351,7 @@
             letter-spacing: 3.5px;
             text-transform: uppercase;
             color: #fff;
+            text-shadow: 0 4px 20px rgba(36, 29, 32, 0.25);
             margin-bottom: 4px;
             transition: transform 0.6s var(--smooth-ease), opacity 0.6s ease;
         }
@@ -366,7 +367,7 @@
             text-transform: uppercase;
             border-radius: 4px;
             transition: all 0.35s var(--smooth-ease);
-            box-shadow: 0 6px 20px rgba(214, 28, 108, 0.35);
+            box-shadow: 0 6px 20px rgba(158, 90, 99, 0.35);
             margin-top: 8px;
         }
 
@@ -374,7 +375,7 @@
             background: var(--card-bg);
             color: var(--accent-berry);
             transform: translateY(-2px);
-            box-shadow: 0 10px 26px rgba(35, 25, 33, 0.24);
+            box-shadow: 0 10px 26px rgba(36, 29, 32, 0.18);
         }
 
         .scroll-hint {
@@ -382,7 +383,7 @@
             bottom: 24px;
             left: 50%;
             transform: translateX(-50%);
-            color: rgba(255, 255, 255, 0.92);
+            color: rgba(255, 255, 255, 0.94);
             font-size: 11px;
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -489,7 +490,7 @@
         .hero-banner-img-2 {
             width: 100%;
             height: 550px;
-            background: linear-gradient(to bottom, rgba(253, 247, 248, 0.1), rgba(253, 247, 248, 0.55)), url('https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&q=80&w=1200') center/cover no-repeat;
+            background: linear-gradient(to bottom, rgba(251, 247, 245, 0.12), rgba(251, 247, 245, 0.55)), url('https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&q=80&w=1200') center/cover no-repeat;
             margin-bottom: 40px;
         }
 
@@ -554,7 +555,7 @@
             height: 100%;
             background: var(--card-bg);
             z-index: 2200;
-            box-shadow: -5px 0 25px rgba(35, 25, 33, 0.14);
+            box-shadow: -5px 0 25px rgba(36, 29, 32, 0.12);
             transition: 0.35s ease;
             display: flex;
             flex-direction: column;
@@ -653,7 +654,7 @@
             overflow: hidden;
             margin-bottom: 12px;
             border: 1px solid var(--border-color);
-            box-shadow: 0 4px 16px rgba(35, 25, 33, 0.05);
+            box-shadow: 0 4px 16px rgba(36, 29, 32, 0.04);
             transition: border-color 0.3s ease, transform 0.35s var(--smooth-ease), box-shadow 0.35s var(--smooth-ease);
             position: relative;
         }
@@ -670,7 +671,7 @@
             border-radius: 2px;
             text-transform: uppercase;
             letter-spacing: 1px;
-            box-shadow: 0 2px 8px rgba(214, 28, 108, 0.3);
+            box-shadow: 0 2px 8px rgba(158, 90, 99, 0.28);
             z-index: 2;
         }
 
@@ -679,9 +680,9 @@
             position: absolute;
             top: 10px;
             right: 10px;
-            background: #f3e8ee;
-            color: #5a3e4d;
-            border: 1px solid #d9becb;
+            background: var(--surface-soft);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
             font-size: 9px;
             font-weight: 700;
             padding: 3px 8px;
@@ -697,8 +698,8 @@
         }
 
         .product-card:hover .product-img-box {
-            border-color: var(--accent-berry);
-            box-shadow: 0 10px 24px rgba(35, 25, 33, 0.1);
+            border-color: var(--accent-rosegold);
+            box-shadow: 0 10px 24px rgba(36, 29, 32, 0.08);
         }
 
         .product-img-box img {
@@ -742,7 +743,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(35, 25, 33, 0.52);
+            background: rgba(36, 29, 32, 0.46);
             backdrop-filter: blur(4px);
             display: flex;
             justify-content: center;
@@ -768,7 +769,7 @@
             padding: 28px;
             border-radius: 10px;
             position: relative;
-            box-shadow: 0 12px 35px rgba(35, 25, 33, 0.18);
+            box-shadow: 0 12px 35px rgba(36, 29, 32, 0.16);
         }
 
         .modal-close-btn {
@@ -873,8 +874,8 @@
         }
 
         .add-to-cart-btn:disabled {
-            background: #eadbe1;
-            color: #967d89;
+            background: var(--surface-soft);
+            color: var(--text-muted);
             cursor: not-allowed;
         }
 
@@ -887,7 +888,7 @@
             height: 100%;
             background: var(--card-bg);
             z-index: 1200;
-            box-shadow: -5px 0 25px rgba(35, 25, 33, 0.14);
+            box-shadow: -5px 0 25px rgba(36, 29, 32, 0.12);
             transition: 0.35s ease;
             display: flex;
             flex-direction: column;
@@ -986,7 +987,7 @@
         }
 
         .coupon-status-msg.error {
-            color: #be123c;
+            color: #9e5a63;
         }
 
         .cart-summary {
@@ -1039,7 +1040,7 @@
 
         /* Luxury VIP Club & Lead Generation Section */
         .vip-discount-section {
-            background: linear-gradient(135deg, #fff1f6 0%, #fce3ec 100%);
+            background: linear-gradient(135deg, #f7efec 0%, #efe2dc 100%);
             padding: 80px 6%;
             text-align: center;
             border-top: 1px solid var(--border-color);
@@ -1056,7 +1057,7 @@
             transform: translateX(-50%);
             width: 320px;
             height: 110px;
-            background: radial-gradient(circle, rgba(214, 28, 108, 0.12) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(184, 140, 101, 0.18) 0%, transparent 70%);
             z-index: 1;
         }
 
@@ -1138,7 +1139,7 @@
 
         .vip-form button:hover {
             background: var(--accent-hover);
-            box-shadow: 0 4px 15px rgba(214, 28, 108, 0.25);
+            box-shadow: 0 4px 15px rgba(158, 90, 99, 0.25);
         }
 
         .vip-success-box {
@@ -1269,7 +1270,7 @@
             <input type="text" id="searchInput" placeholder="Kërko produkt..." oninput="handleSearch(this.value)">
         </div>
         <div class="search-results" id="searchResults">
-            <p style="color: #6e5b68; text-align: center; margin-top: 30px; font-size: 14px;">Shkruani emrin e produktit për të kërkuar...</p>
+            <p style="color: #6f6066; text-align: center; margin-top: 30px; font-size: 14px;">Shkruani emrin e produktit për të kërkuar...</p>
         </div>
     </div>
 
@@ -1281,7 +1282,7 @@
             <button class="drawer-close" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="cart-body" id="cartBody">
-            <p style="color: #6e5b68; font-size: 13px; text-align: center; margin-top: 40px;">Shporta është boshe.</p>
+            <p style="color: #6f6066; font-size: 13px; text-align: center; margin-top: 40px;">Shporta është boshe.</p>
         </div>
         <div class="cart-footer" id="cartFooter" style="display: none;">
             <!-- Kodi i Uljes -->
@@ -1858,7 +1859,7 @@
             const allCards = document.querySelectorAll('#allProductsSource .product-card');
             
             if(!query.trim()) {
-                resultsContainer.innerHTML = '<p style="color: #6e5b68; text-align: center; margin-top: 30px; font-size: 14px;">Shkruani emrin e produktit për të kërkuar...</p>';
+                resultsContainer.innerHTML = '<p style="color: #6f6066; text-align: center; margin-top: 30px; font-size: 14px;">Shkruani emrin e produktit për të kërkuar...</p>';
                 return;
             }
 
@@ -1876,7 +1877,7 @@
                         <div class="search-result-item" onclick="toggleSearch(); openProductModal('${name}', '${price}', '${img}', ${isOos})">
                             <img src="${img}" alt="${name}" style="${isOos ? 'opacity: 0.45;' : ''}">
                             <div>
-                                <h4 style="font-size: 14px; font-weight: 500;">${name} ${isOos ? '<span style="color:#be123c; font-size:11px; margin-left:6px;">(Out of Stock)</span>' : ''}</h4>
+                                <h4 style="font-size: 14px; font-weight: 500;">${name} ${isOos ? '<span style="color:#9e5a63; font-size:11px; margin-left:6px;">(Out of Stock)</span>' : ''}</h4>
                                 <p style="font-size: 12px; color: var(--accent-berry); font-weight: 600;">${price}</p>
                             </div>
                         </div>
@@ -1884,7 +1885,7 @@
                 }
             });
 
-            resultsContainer.innerHTML = html || '<p style="color: #6e5b68; text-align: center; margin-top: 30px; font-size: 14px;">Nuk u gjet asnjë produkt.</p>';
+            resultsContainer.innerHTML = html || '<p style="color: #6f6066; text-align: center; margin-top: 30px; font-size: 14px;">Nuk u gjet asnjë produkt.</p>';
         }
 
         function openProductModal(title, priceFull, imgSrc, isOutOfStock = false) {
@@ -2015,7 +2016,7 @@
             cartCount.innerText = totalItemsCount;
 
             if (cart.length === 0) {
-                cartBody.innerHTML = '<p style="color: #6e5b68; font-size: 13px; text-align: center; margin-top: 40px;">Shporta është boshe.</p>';
+                cartBody.innerHTML = '<p style="color: #6f6066; font-size: 13px; text-align: center; margin-top: 40px;">Shporta është boshe.</p>';
                 cartFooter.style.display = 'none';
                 return;
             }
@@ -2035,7 +2036,7 @@
                             <p>Masa: ${item.size} | Sasia: ${item.quantity}</p>
                             <p style="color: var(--accent-berry); font-weight:600;">${item.price}</p>
                         </div>
-                        <i class="fa-solid fa-trash" style="cursor: pointer; color: #6e5b68; font-size: 14px;" onclick="removeFromCart(${index})"></i>
+                        <i class="fa-solid fa-trash" style="cursor: pointer; color: #6f6066; font-size: 14px;" onclick="removeFromCart(${index})"></i>
                     </div>
                 `;
             });
