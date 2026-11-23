@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>eBOSS Brand - Black Friday Selection</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -27,6 +27,10 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--bg-color);
             color: var(--text-main);
@@ -42,7 +46,7 @@
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 2.5px;
-            padding: 12px 15px;
+            padding: 10px 15px;
             text-transform: uppercase;
             border-bottom: 1px solid var(--border-color);
         }
@@ -52,7 +56,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 6%;
+            padding: 16px 6%;
             background: rgba(253, 247, 248, 0.94);
             backdrop-filter: blur(10px);
             position: sticky;
@@ -106,17 +110,42 @@
             justify-content: center;
         }
 
+        /* Custom Script + Monogram Logo */
         .logo {
-            font-size: 22px;
-            font-weight: 700;
-            letter-spacing: 4px;
-            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             text-decoration: none;
+            color: var(--text-main);
+            line-height: 1;
+        }
+
+        .logo-monogram {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--accent-berry);
+            background: var(--surface-soft);
+            border: 1px solid var(--border-color);
+            padding: 4px 7px;
+            border-radius: 999px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-script {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: 31px;
+            letter-spacing: 0.5px;
             color: var(--text-main);
         }
 
-        .logo span {
+        .logo-script span {
             color: var(--accent-berry);
+            font-style: normal;
+            font-weight: 700;
         }
 
         /* Slide-out Menu (Drawer) */
@@ -287,19 +316,20 @@
             display: block;
         }
 
-        /* Hero Image 1 */
+        /* Full-Screen Hero Section */
         .hero-banner-img {
             width: 100%;
-            height: 75vh;
-            min-height: 500px;
-            background: linear-gradient(to bottom, rgba(35, 25, 33, 0.25), rgba(35, 25, 33, 0.68)), url('https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&q=80&w=1400') center/cover no-repeat;
+            height: calc(100dvh - 102px);
+            min-height: 540px;
+            background: linear-gradient(to bottom, rgba(35, 25, 33, 0.24), rgba(35, 25, 33, 0.68)), url('https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&q=80&w=1400') center/cover no-repeat;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 15px;
+            gap: 16px;
             text-align: center;
             padding: 0 20px;
+            position: relative;
         }
 
         .hero-tag {
@@ -308,19 +338,19 @@
             text-transform: uppercase;
             color: #fff;
             font-weight: 700;
-            background: rgba(214, 28, 108, 0.85);
+            background: rgba(214, 28, 108, 0.88);
             padding: 6px 16px;
             border-radius: 20px;
             border: 1px solid rgba(255, 255, 255, 0.35);
         }
 
         .hero-title-main {
-            font-size: clamp(32px, 5vw, 56px);
+            font-size: clamp(34px, 5.5vw, 60px);
             font-weight: 700;
             letter-spacing: 3px;
             text-transform: uppercase;
             color: #fff;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
 
         .shop-now-btn {
@@ -335,13 +365,35 @@
             border-radius: 4px;
             transition: all 0.3s ease;
             box-shadow: 0 6px 20px rgba(214, 28, 108, 0.35);
-            margin-top: 10px;
+            margin-top: 8px;
         }
 
         .shop-now-btn:hover {
             background: var(--card-bg);
             color: var(--accent-berry);
-            box-shadow: 0 6px 24px rgba(35, 25, 33, 0.2);
+            box-shadow: 0 6px 24px rgba(35, 25, 33, 0.22);
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            opacity: 0.9;
+        }
+
+        /* Below-the-fold content revealed on scroll */
+        .below-hero-content {
+            padding-top: 10px;
         }
 
         /* Section Title */
@@ -351,7 +403,7 @@
             font-weight: 600;
             letter-spacing: 3.5px;
             text-transform: uppercase;
-            margin: 70px 0 35px 0;
+            margin: 64px 0 35px 0;
             color: var(--text-main);
         }
 
@@ -1132,10 +1184,13 @@
         /* Responsive */
         @media (max-width: 768px) {
             .hero-banner-img {
-                height: 60vh;
+                min-height: 480px;
             }
             .hero-banner-img-2 {
                 height: 380px;
+            }
+            .logo-script {
+                font-size: 27px;
             }
             .cart-drawer, .filter-drawer {
                 width: 100%;
@@ -1158,7 +1213,10 @@
         <div class="menu-icon" onclick="toggleDrawer()">
             <i class="fa-solid fa-bars"></i>
         </div>
-        <a href="#" class="logo" onclick="goHome(); return false;">eBOSS<span>.</span></a>
+        <a href="#" class="logo" onclick="goHome(); return false;" aria-label="eBOSS Home">
+            <span class="logo-monogram">EB</span>
+            <span class="logo-script">eBOSS<span>.</span></span>
+        </a>
         <div class="header-right">
             <div class="search-icon" onclick="toggleSearch()">
                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -1190,7 +1248,10 @@
     <!-- Search Modal -->
     <div class="search-modal" id="searchModal">
         <div class="search-top">
-            <a href="#" class="logo" onclick="toggleSearch(); return false;">eBOSS<span>.</span></a>
+            <a href="#" class="logo" onclick="toggleSearch(); return false;" aria-label="eBOSS Home">
+                <span class="logo-monogram">EB</span>
+                <span class="logo-script">eBOSS<span>.</span></span>
+            </a>
             <button class="drawer-close" onclick="toggleSearch()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="search-input-box">
@@ -1263,20 +1324,216 @@
         <div class="hero-banner-img">
             <span class="hero-tag">BLACK FRIDAY COLLECTION 2026</span>
             <h1 class="hero-title-main">Elegancë & Stil</h1>
-            <a href="#" class="shop-now-btn" onclick="openCatalog('all'); return false;">Shop Collection</a>
+            <a href="#black-friday-specials" class="shop-now-btn">Shop Collection</a>
+            <a href="#black-friday-specials" class="scroll-hint">
+                <span>Scroll</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </a>
         </div>
 
-        <div class="section-title">Black Friday Specials</div>
+        <div class="below-hero-content" id="black-friday-specials">
+            <div class="section-title">Black Friday Specials</div>
 
-        <!-- Scroll horizontal me UGG Tazz dhe UGG Low në stok -->
-        <div class="product-slider-container">
-            <div class="product-slider" id="homeSlider">
+            <!-- Scroll horizontal me UGG Tazz dhe UGG Low në stok -->
+            <div class="product-slider-container">
+                <div class="product-slider" id="homeSlider">
+                    <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Dark Brown', 'ALL 2,900.00', 'Images1/ugg3.jpeg', false)">
+                        <div class="product-img-box">
+                            <span class="bf-card-badge">BLACK FRIDAY</span>
+                            <img src="Images1/ugg3.jpeg" alt="UGG Tazz - Dark Brown">
+                        </div>
+                        <div class="product-name">UGG Tazz - Dark Brown</div>
+                        <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
+                    </div>
+
+                    <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Black', 'ALL 2,900.00', 'Images1/ugg2.jpeg', false)">
+                        <div class="product-img-box">
+                            <span class="bf-card-badge">BLACK FRIDAY</span>
+                            <img src="Images1/ugg2.jpeg" alt="UGG Tazz - Black">
+                        </div>
+                        <div class="product-name">UGG Tazz - Black</div>
+                        <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
+                    </div>
+
+                    <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Brown', 'ALL 2,900.00', 'Images1/ugg4.jpeg', false)">
+                        <div class="product-img-box">
+                            <span class="bf-card-badge">BLACK FRIDAY</span>
+                            <img src="Images1/ugg4.jpeg" alt="UGG Tazz - Brown">
+                        </div>
+                        <div class="product-name">UGG Tazz - Brown</div>
+                        <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
+                    </div>
+
+                    <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low Brown', 'ALL 2,900.00', 'Images1/ugglow1.jpeg', false)">
+                        <div class="product-img-box">
+                            <span class="bf-card-badge">BLACK FRIDAY</span>
+                            <img src="Images1/ugglow1.jpeg" alt="UGG Low Brown">
+                        </div>
+                        <div class="product-name">UGG Low Brown</div>
+                        <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
+                    </div>
+
+                    <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low Beige', 'ALL 2,900.00', 'Images1/ugglow3.jpeg', false)">
+                        <div class="product-img-box">
+                            <span class="bf-card-badge">BLACK FRIDAY</span>
+                            <img src="Images1/ugglow3.jpeg" alt="UGG Low Beige">
+                        </div>
+                        <div class="product-name">UGG Low Beige</div>
+                        <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Katalogu i plotë i produkteve të dyqanit (përdoret për All Products, marka dhe kërkim) -->
+            <div id="allProductsSource" style="display: none;">
+                <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low Brown', 'ALL 2,900.00', 'Images1/ugglow1.jpeg', false)">
+                    <div class="product-img-box">
+                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <img src="Images1/ugglow1.jpeg" alt="UGG Low Brown">
+                    </div>
+                    <div class="product-name">UGG Low Brown</div>
+                    <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
+                </div>
+
+                <!-- UGG Low Dark Brown (OUT OF STOCK) -->
+                <div class="product-card out-of-stock" data-brand="UGG" data-price="2900" data-oos="true" onclick="openProductModal('UGG Low Dark Brown', 'ALL 2,900.00', 'Images1/ugglow2.jpeg', true)">
+                    <div class="product-img-box">
+                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="oos-badge">OUT OF STOCK</span>
+                        <img src="Images1/ugglow2.jpeg" alt="UGG Low Dark Brown">
+                    </div>
+                    <div class="product-name">UGG Low Dark Brown</div>
+                    <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
+                </div>
+
+                <!-- UGG Low Beige (IN STOCK) -->
+                <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low Beige', 'ALL 2,900.00', 'Images1/ugglow3.jpeg', false)">
+                    <div class="product-img-box">
+                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <img src="Images1/ugglow3.jpeg" alt="UGG Low Beige">
+                    </div>
+                    <div class="product-name">UGG Low Beige</div>
+                    <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
+                </div>
+
+                <!-- Nike Air Force (3,000 ALL) -->
+                <div class="product-card" data-brand="Nike" data-price="3000" data-oos="false" onclick="openProductModal('Nike AF1', 'ALL 3,000.00', 'Images1/nikeaf1.jpeg', false)">
+                    <div class="product-img-box">
+                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <img src="Images1/nikeaf1.jpeg" alt="Nike AF1">
+                    </div>
+                    <div class="product-name">Nike AF1</div>
+                    <div class="product-price">ALL 3,000.00 <span class="old-price">ALL 5,500.00</span></div>
+                </div>
+
+                <div class="product-card" data-brand="Nike" data-price="3500" data-oos="false" onclick="openProductModal('Nike Dunk Burgunday', 'ALL 3,500.00', 'Images1/dunk2.jpeg', false)">
+                    <div class="product-img-box">
+                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <img src="Images1/dunk2.jpeg" alt="Nike Dunk Burgunday">
+                    </div>
+                    <div class="product-name">Nike Dunk Burgunday</div>
+                    <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
+                </div>
+
+                <div class="product-card out-of-stock" data-brand="Adidas" data-price="3500" data-oos="true" onclick="openProductModal('Adidas Spezial-Brown', 'ALL 3,500.00', 'Images1/adidas2.jpeg', true)">
+                    <div class="product-img-box">
+                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="oos-badge">OUT OF STOCK</span>
+                        <img src="Images1/adidas2.jpeg" alt="Adidas Spezial-Brown">
+                    </div>
+                    <div class="product-name">Adidas Spezial-Brown</div>
+                    <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
+                </div>
+
+                <div class="product-card" data-brand="Jordan" data-price="3500" data-oos="false" onclick="openProductModal('Jordan 1- Black', 'ALL 3,500.00', 'Images1/Jordan2.jpeg', false)">
+                    <div class="product-img-box">
+                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <img src="Images1/Jordan2.jpeg" alt="Jordan 1- Black">
+                    </div>
+                    <div class="product-name">Jordan 1- Black</div>
+                    <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
+                </div>
+
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Dark Brown', 'ALL 2,900.00', 'Images1/ugg3.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">BLACK FRIDAY</span>
                         <img src="Images1/ugg3.jpeg" alt="UGG Tazz - Dark Brown">
                     </div>
                     <div class="product-name">UGG Tazz - Dark Brown</div>
+                    <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
+                </div>
+
+                <div class="product-card" data-brand="New Balance" data-price="3500" data-oos="false" onclick="openProductModal('New Balance 1', 'ALL 3,500.00', 'Images1/newbalance2.jpeg', false)">
+                    <div class="product-img-box">
+                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <img src="Images1/newbalance2.jpeg" alt="New Balance 1">
+                    </div>
+                    <div class="product-name">New Balance 1</div>
+                    <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 9,500.00</span></div>
+                </div>
+
+                <div class="product-card out-of-stock" data-brand="Adidas" data-price="3500" data-oos="true" onclick="openProductModal('Adidas Spezial-Dark Blue', 'ALL 3,500.00', 'Images1/adidas1.jpeg', true)">
+                    <div class="product-img-box">
+                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="oos-badge">OUT OF STOCK</span>
+                        <img src="Images1/adidas1.jpeg" alt="Adidas Spezial-Dark Blue">
+                    </div>
+                    <div class="product-name">Adidas Spezial-Dark Blue</div>
+                    <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
+                </div>
+
+                <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Beige', 'ALL 2,900.00', 'Images1/uggll1.jpeg', false)">
+                    <div class="product-img-box">
+                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <img src="Images1/uggll1.jpeg" alt="UGG Beige">
+                    </div>
+                    <div class="product-name">UGG Beige</div>
+                    <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
+                </div>
+
+                <div class="product-card" data-brand="Nike" data-price="3500" data-oos="false" onclick="openProductModal('Nike Dunk White', 'ALL 3,500.00', 'Images1/dunk1.jpeg', false)">
+                    <div class="product-img-box">
+                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <img src="Images1/dunk1.jpeg" alt="Nike Dunk White">
+                    </div>
+                    <div class="product-name">Nike Dunk White</div>
+                    <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
+                </div>
+
+                <div class="product-card" data-brand="Jordan" data-price="3500" data-oos="false" onclick="openProductModal('Jordan 1-Skye Blue', 'ALL 3,500.00', 'Images1/Jordan1.jpeg', false)">
+                    <div class="product-img-box">
+                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <img src="Images1/Jordan1.jpeg" alt="Jordan 1-Skye Blue">
+                    </div>
+                    <div class="product-name">Jordan 1-Skye Blue</div>
+                    <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
+                </div>
+
+                <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Dark Brown', 'ALL 2,900.00', 'Images1/ugg1.jpeg', false)">
+                    <div class="product-img-box">
+                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <img src="Images1/ugg1.jpeg" alt="UGG Tazz - Dark Brown">
+                    </div>
+                    <div class="product-name">UGG Tazz - Dark Brown</div>
+                    <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
+                </div>
+
+                <div class="product-card out-of-stock" data-brand="Adidas" data-price="3500" data-oos="true" onclick="openProductModal('Adidas Spezial-Red', 'ALL 3,500.00', 'Images1/adidas3.jpeg', true)">
+                    <div class="product-img-box">
+                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="oos-badge">OUT OF STOCK</span>
+                        <img src="Images1/adidas3.jpeg" alt="Adidas Spezial-Red">
+                    </div>
+                    <div class="product-name">Adidas Spezial-Red</div>
+                    <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
+                </div>
+
+                <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Brown', 'ALL 2,900.00', 'Images1/uggll2.jpeg', false)">
+                    <div class="product-img-box">
+                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <img src="Images1/uggll2.jpeg" alt="UGG Brown">
+                    </div>
+                    <div class="product-name">UGG Brown</div>
                     <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
                 </div>
 
@@ -1289,6 +1546,15 @@
                     <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
                 </div>
 
+                <div class="product-card" data-brand="Nike" data-price="3500" data-oos="false" onclick="openProductModal('Nike Dunk Pink', 'ALL 3,500.00', 'Images1/dunk3.jpeg', false)">
+                    <div class="product-img-box">
+                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <img src="Images1/dunk3.jpeg" alt="Nike Dunk Pink">
+                    </div>
+                    <div class="product-name">Nike Dunk Pink</div>
+                    <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
+                </div>
+
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Brown', 'ALL 2,900.00', 'Images1/ugg4.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">BLACK FRIDAY</span>
@@ -1297,215 +1563,16 @@
                     <div class="product-name">UGG Tazz - Brown</div>
                     <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
                 </div>
-
-                <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low Brown', 'ALL 2,900.00', 'Images1/ugglow1.jpeg', false)">
-                    <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
-                        <img src="Images1/ugglow1.jpeg" alt="UGG Low Brown">
-                    </div>
-                    <div class="product-name">UGG Low Brown</div>
-                    <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
-                </div>
-
-                <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low Beige', 'ALL 2,900.00', 'Images1/ugglow3.jpeg', false)">
-                    <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
-                        <img src="Images1/ugglow3.jpeg" alt="UGG Low Beige">
-                    </div>
-                    <div class="product-name">UGG Low Beige</div>
-                    <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
-                </div>
             </div>
+                 
+            <div class="brand-story-section">
+                <h2>eBOSS Brand</h2>
+                <h4>Designed for your everyday style</h4>
+                <p>eBOSS is built around carefully curated sneaker collections, designed for effortless everyday style and long-lasting comfort. Each pair is selected with attention to detail, quality and wearability. Our goal is to offer sneakers that feel as good as they look. We introduce new styles weekly, bringing you the latest releases and the most in-demand viral sneaker trends.</p>
+            </div>
+
+            <div class="hero-banner-img-2"></div>
         </div>
-
-        <!-- Katalogu i plotë i produkteve të dyqanit (përdoret për All Products, marka dhe kërkim) -->
-        <div id="allProductsSource" style="display: none;">
-            <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low Brown', 'ALL 2,900.00', 'Images1/ugglow1.jpeg', false)">
-                <div class="product-img-box">
-                    <span class="bf-card-badge">BLACK FRIDAY</span>
-                    <img src="Images1/ugglow1.jpeg" alt="UGG Low Brown">
-                </div>
-                <div class="product-name">UGG Low Brown</div>
-                <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
-            </div>
-
-            <!-- UGG Low Dark Brown (OUT OF STOCK) -->
-            <div class="product-card out-of-stock" data-brand="UGG" data-price="2900" data-oos="true" onclick="openProductModal('UGG Low Dark Brown', 'ALL 2,900.00', 'Images1/ugglow2.jpeg', true)">
-                <div class="product-img-box">
-                    <span class="bf-card-badge">BLACK FRIDAY</span>
-                    <span class="oos-badge">OUT OF STOCK</span>
-                    <img src="Images1/ugglow2.jpeg" alt="UGG Low Dark Brown">
-                </div>
-                <div class="product-name">UGG Low Dark Brown</div>
-                <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
-            </div>
-
-            <!-- UGG Low Beige (IN STOCK) -->
-            <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low Beige', 'ALL 2,900.00', 'Images1/ugglow3.jpeg', false)">
-                <div class="product-img-box">
-                    <span class="bf-card-badge">BLACK FRIDAY</span>
-                    <img src="Images1/ugglow3.jpeg" alt="UGG Low Beige">
-                </div>
-                <div class="product-name">UGG Low Beige</div>
-                <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
-            </div>
-
-            <!-- Nike Air Force (3,000 ALL) -->
-            <div class="product-card" data-brand="Nike" data-price="3000" data-oos="false" onclick="openProductModal('Nike AF1', 'ALL 3,000.00', 'Images1/nikeaf1.jpeg', false)">
-                <div class="product-img-box">
-                    <span class="bf-card-badge">BLACK FRIDAY</span>
-                    <img src="Images1/nikeaf1.jpeg" alt="Nike AF1">
-                </div>
-                <div class="product-name">Nike AF1</div>
-                <div class="product-price">ALL 3,000.00 <span class="old-price">ALL 5,500.00</span></div>
-            </div>
-
-            <div class="product-card" data-brand="Nike" data-price="3500" data-oos="false" onclick="openProductModal('Nike Dunk Burgunday', 'ALL 3,500.00', 'Images1/dunk2.jpeg', false)">
-                <div class="product-img-box">
-                    <span class="bf-card-badge">BLACK FRIDAY</span>
-                    <img src="Images1/dunk2.jpeg" alt="Nike Dunk Burgunday">
-                </div>
-                <div class="product-name">Nike Dunk Burgunday</div>
-                <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
-            </div>
-
-            <div class="product-card out-of-stock" data-brand="Adidas" data-price="3500" data-oos="true" onclick="openProductModal('Adidas Spezial-Brown', 'ALL 3,500.00', 'Images1/adidas2.jpeg', true)">
-                <div class="product-img-box">
-                    <span class="bf-card-badge">BLACK FRIDAY</span>
-                    <span class="oos-badge">OUT OF STOCK</span>
-                    <img src="Images1/adidas2.jpeg" alt="Adidas Spezial-Brown">
-                </div>
-                <div class="product-name">Adidas Spezial-Brown</div>
-                <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
-            </div>
-
-            <div class="product-card" data-brand="Jordan" data-price="3500" data-oos="false" onclick="openProductModal('Jordan 1- Black', 'ALL 3,500.00', 'Images1/Jordan2.jpeg', false)">
-                <div class="product-img-box">
-                    <span class="bf-card-badge">BLACK FRIDAY</span>
-                    <img src="Images1/Jordan2.jpeg" alt="Jordan 1- Black">
-                </div>
-                <div class="product-name">Jordan 1- Black</div>
-                <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
-            </div>
-
-            <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Dark Brown', 'ALL 2,900.00', 'Images1/ugg3.jpeg', false)">
-                <div class="product-img-box">
-                    <span class="bf-card-badge">BLACK FRIDAY</span>
-                    <img src="Images1/ugg3.jpeg" alt="UGG Tazz - Dark Brown">
-                </div>
-                <div class="product-name">UGG Tazz - Dark Brown</div>
-                <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
-            </div>
-
-            <div class="product-card" data-brand="New Balance" data-price="3500" data-oos="false" onclick="openProductModal('New Balance 1', 'ALL 3,500.00', 'Images1/newbalance2.jpeg', false)">
-                <div class="product-img-box">
-                    <span class="bf-card-badge">BLACK FRIDAY</span>
-                    <img src="Images1/newbalance2.jpeg" alt="New Balance 1">
-                </div>
-                <div class="product-name">New Balance 1</div>
-                <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 9,500.00</span></div>
-            </div>
-
-            <div class="product-card out-of-stock" data-brand="Adidas" data-price="3500" data-oos="true" onclick="openProductModal('Adidas Spezial-Dark Blue', 'ALL 3,500.00', 'Images1/adidas1.jpeg', true)">
-                <div class="product-img-box">
-                    <span class="bf-card-badge">BLACK FRIDAY</span>
-                    <span class="oos-badge">OUT OF STOCK</span>
-                    <img src="Images1/adidas1.jpeg" alt="Adidas Spezial-Dark Blue">
-                </div>
-                <div class="product-name">Adidas Spezial-Dark Blue</div>
-                <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
-            </div>
-
-            <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Beige', 'ALL 2,900.00', 'Images1/uggll1.jpeg', false)">
-                <div class="product-img-box">
-                    <span class="bf-card-badge">BLACK FRIDAY</span>
-                    <img src="Images1/uggll1.jpeg" alt="UGG Beige">
-                </div>
-                <div class="product-name">UGG Beige</div>
-                <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
-            </div>
-
-            <div class="product-card" data-brand="Nike" data-price="3500" data-oos="false" onclick="openProductModal('Nike Dunk White', 'ALL 3,500.00', 'Images1/dunk1.jpeg', false)">
-                <div class="product-img-box">
-                    <span class="bf-card-badge">BLACK FRIDAY</span>
-                    <img src="Images1/dunk1.jpeg" alt="Nike Dunk White">
-                </div>
-                <div class="product-name">Nike Dunk White</div>
-                <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
-            </div>
-
-            <div class="product-card" data-brand="Jordan" data-price="3500" data-oos="false" onclick="openProductModal('Jordan 1-Skye Blue', 'ALL 3,500.00', 'Images1/Jordan1.jpeg', false)">
-                <div class="product-img-box">
-                    <span class="bf-card-badge">BLACK FRIDAY</span>
-                    <img src="Images1/Jordan1.jpeg" alt="Jordan 1-Skye Blue">
-                </div>
-                <div class="product-name">Jordan 1-Skye Blue</div>
-                <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
-            </div>
-
-            <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Dark Brown', 'ALL 2,900.00', 'Images1/ugg1.jpeg', false)">
-                <div class="product-img-box">
-                    <span class="bf-card-badge">BLACK FRIDAY</span>
-                    <img src="Images1/ugg1.jpeg" alt="UGG Tazz - Dark Brown">
-                </div>
-                <div class="product-name">UGG Tazz - Dark Brown</div>
-                <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
-            </div>
-
-            <div class="product-card out-of-stock" data-brand="Adidas" data-price="3500" data-oos="true" onclick="openProductModal('Adidas Spezial-Red', 'ALL 3,500.00', 'Images1/adidas3.jpeg', true)">
-                <div class="product-img-box">
-                    <span class="bf-card-badge">BLACK FRIDAY</span>
-                    <span class="oos-badge">OUT OF STOCK</span>
-                    <img src="Images1/adidas3.jpeg" alt="Adidas Spezial-Red">
-                </div>
-                <div class="product-name">Adidas Spezial-Red</div>
-                <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
-            </div>
-
-            <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Brown', 'ALL 2,900.00', 'Images1/uggll2.jpeg', false)">
-                <div class="product-img-box">
-                    <span class="bf-card-badge">BLACK FRIDAY</span>
-                    <img src="Images1/uggll2.jpeg" alt="UGG Brown">
-                </div>
-                <div class="product-name">UGG Brown</div>
-                <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
-            </div>
-
-            <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Black', 'ALL 2,900.00', 'Images1/ugg2.jpeg', false)">
-                <div class="product-img-box">
-                    <span class="bf-card-badge">BLACK FRIDAY</span>
-                    <img src="Images1/ugg2.jpeg" alt="UGG Tazz - Black">
-                </div>
-                <div class="product-name">UGG Tazz - Black</div>
-                <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
-            </div>
-
-            <div class="product-card" data-brand="Nike" data-price="3500" data-oos="false" onclick="openProductModal('Nike Dunk Pink', 'ALL 3,500.00', 'Images1/dunk3.jpeg', false)">
-                <div class="product-img-box">
-                    <span class="bf-card-badge">BLACK FRIDAY</span>
-                    <img src="Images1/dunk3.jpeg" alt="Nike Dunk Pink">
-                </div>
-                <div class="product-name">Nike Dunk Pink</div>
-                <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
-            </div>
-
-            <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Brown', 'ALL 2,900.00', 'Images1/ugg4.jpeg', false)">
-                <div class="product-img-box">
-                    <span class="bf-card-badge">BLACK FRIDAY</span>
-                    <img src="Images1/ugg4.jpeg" alt="UGG Tazz - Brown">
-                </div>
-                <div class="product-name">UGG Tazz - Brown</div>
-                <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
-            </div>
-        </div>
-             
-        <div class="brand-story-section">
-            <h2>eBOSS Brand</h2>
-            <h4>Designed for your everyday style</h4>
-            <p>eBOSS is built around carefully curated sneaker collections, designed for effortless everyday style and long-lasting comfort. Each pair is selected with attention to detail, quality and wearability. Our goal is to offer sneakers that feel as good as they look. We introduce new styles weekly, bringing you the latest releases and the most in-demand viral sneaker trends.</p>
-        </div>
-
-        <div class="hero-banner-img-2"></div>
     </div>
 
     <!-- ================= 2. CATALOG VIEW ================= -->
