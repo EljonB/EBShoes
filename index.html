@@ -369,6 +369,7 @@
             transition: all 0.35s var(--smooth-ease);
             box-shadow: 0 6px 20px rgba(158, 90, 99, 0.35);
             margin-top: 8px;
+            cursor: pointer;
         }
 
         .shop-now-btn:hover {
@@ -1335,7 +1336,7 @@
         <div class="hero-banner-img" id="heroBanner">
             <span class="hero-tag" id="heroTag">BLACK FRIDAY COLLECTION 2026</span>
             <h1 class="hero-title-main" id="heroTitle">Elegancë & Stil</h1>
-            <a href="#black-friday-specials" class="shop-now-btn">Shop Collection</a>
+            <a href="#catalog" class="shop-now-btn" onclick="openCatalog('all'); return false;">Shop Collection</a>
             <a href="#black-friday-specials" class="scroll-hint" id="scrollHint">
                 <span>Scroll</span>
                 <i class="fa-solid fa-chevron-down"></i>
@@ -1642,12 +1643,12 @@
         </div>
     </div>
 
-    <!-- Luxury VIP Club & Lead Generation Section -->
+    <!-- Luxury VIP Club & Special Code Section -->
     <div class="vip-discount-section reveal-on-scroll">
         <div class="vip-discount-container">
             <span class="vip-badge-tag"><i class="fa-solid fa-crown"></i> eBOSS VIP CLUB</span>
-            <h2>Zbuloni Kodin Tuaj -10% Off</h2>
-            <p>Bëhuni pjesë e klientëve tanë VIP për këtë Black Friday! Shkruani email-in tuaj për të marrë menjëherë kodin personal të uljes dhe ofertat ekskluzive të sezonit.</p>
+            <h2>Zbuloni Kodin Tuaj Special</h2>
+            <p>Bëhuni pjesë e klientëve tanë VIP për këtë Black Friday! Shkruani email-in tuaj për të marrë menjëherë kodin tuaj personal dhe aksesin në ofertat ekskluzive të sezonit.</p>
             <form class="vip-form" onsubmit="handleVipSubmit(event)">
                 <input type="email" id="vipEmail" placeholder="Adresa juaj e e-mailit..." required>
                 <button type="submit" id="vipBtn">Merr Kodin</button>
@@ -1988,7 +1989,7 @@
                 
                 msgBox.className = 'coupon-status-msg success';
                 msgBox.style.display = 'block';
-                msgBox.innerText = 'Kodi EBOSS10 u aplikua me sukses! (-10%)';
+                msgBox.innerText = 'Kodi EBOSS10 u aplikua me sukses!';
             } else {
                 discountPercent = 0;
                 appliedCouponCode = '';
@@ -2054,7 +2055,7 @@
                 if (couponMsg) {
                     couponMsg.className = 'coupon-status-msg success';
                     couponMsg.style.display = 'block';
-                    couponMsg.innerText = 'Kodi EBOSS10 është aktiv (-10%).';
+                    couponMsg.innerText = 'Kodi EBOSS10 është aktiv.';
                 }
             } else {
                 if (couponMsg && couponMsg.className !== 'coupon-status-msg error') {
@@ -2072,7 +2073,7 @@
             if (discountAmount > 0) {
                 summaryHtml += `
                     <div class="cart-summary-row discount-row">
-                        <span>Ulja (EBOSS10 -10%):</span>
+                        <span>Bonus (${appliedCouponCode}):</span>
                         <span>-${formatCurrency(discountAmount)}</span>
                     </div>
                 `;
@@ -2114,7 +2115,7 @@
             whatsappText += `Nëntotali: ${formatCurrency(subtotal)}\n`;
             
             if (discountAmount > 0) {
-                whatsappText += `Ulja (EBOSS10 -10%): -${formatCurrency(discountAmount)}\n`;
+                whatsappText += `Kodi (${appliedCouponCode}): -${formatCurrency(discountAmount)}\n`;
             }
 
             if (subtotal >= 10000) {
@@ -2146,7 +2147,7 @@
                 
                 successBox.style.display = 'block';
                 successBox.className = 'vip-success-box';
-                successBox.innerHTML = `Urime <strong>${userEmail}</strong>! Ju u regjistruat me sukses në VIP Club.<br>Kodi juaj ekskluziv i uljes është: <strong>EBOSS10</strong> (-10%)`;
+                successBox.innerHTML = `Urime <strong>${userEmail}</strong>! Ju u regjistruat me sukses në VIP Club.<br>Kodi juaj personal është: <strong>EBOSS10</strong>`;
 
                 emailInput.value = '';
             }
