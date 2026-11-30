@@ -4,23 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>eBOSS BRAND</title>
+    <title>eBOSS BRAND — Christmas Collection</title>
 
     <link rel="icon" type="image/png" href="images/logo.png">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-color: #fbf7f5;
-            --surface-soft: #f5ece8;
-            --text-main: #241d20;
-            --text-muted: #6f6066;
-            --border-color: #e7d8d2;
+            --bg-color: #fbf7f4;
+            --surface-soft: #f5ece6;
+            --text-main: #24191c;
+            --text-muted: #6d585e;
+            --border-color: #e8d5ce;
             --card-bg: #ffffff;
-            --accent-berry: #9e5a63;
-            --accent-rosegold: #b88c65;
+            --accent-berry: #8f2d38;
+            --accent-pine: #1e4d3b;
+            --accent-gold: #c69c53;
             --accent-blush: #ecd8d2;
-            --accent-hover: #83464e;
+            --accent-hover: #722029;
             --smooth-ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
@@ -40,19 +41,50 @@
             color: var(--text-main);
             line-height: 1.6;
             overflow-x: hidden;
+            position: relative;
         }
 
-        /* Top Bar - Champagne & Nude Rose Black Friday Banner */
+        /* Subtle Festive Snow Overlay */
+        .snow-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 90;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -12px;
+            color: rgba(255, 255, 255, 0.85);
+            text-shadow: 0 1px 4px rgba(143, 45, 56, 0.18);
+            animation: snowfall linear infinite;
+            user-select: none;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-10px) translateX(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(50vh) translateX(14px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(105vh) translateX(-10px) rotate(360deg);
+            }
+        }
+
+        /* Top Bar - Festive Crimson & Champagne Gold Banner */
         .top-announcement {
-            background: linear-gradient(90deg, #f3e6e1, #efe0d9, #f3e6e1);
-            color: var(--accent-berry);
+            background: linear-gradient(90deg, #1e4d3b 0%, #8f2d38 50%, #1e4d3b 100%);
+            color: #fff8eb;
             text-align: center;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 2.5px;
             padding: 11px 15px;
             text-transform: uppercase;
-            border-bottom: 1px solid var(--border-color);
+            border-bottom: 1px solid rgba(198, 156, 83, 0.45);
             transition: transform 0.45s var(--smooth-ease), opacity 0.4s ease, padding 0.45s var(--smooth-ease);
         }
 
@@ -62,7 +94,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 18px 6%;
-            background: rgba(251, 247, 245, 0.94);
+            background: rgba(251, 247, 244, 0.94);
             backdrop-filter: blur(12px);
             position: sticky;
             top: 0;
@@ -72,8 +104,8 @@
         }
 
         header.scrolled {
-            background: rgba(255, 252, 250, 0.98);
-            box-shadow: 0 8px 28px rgba(36, 29, 32, 0.06);
+            background: rgba(255, 252, 249, 0.98);
+            box-shadow: 0 8px 28px rgba(36, 25, 28, 0.07);
             padding: 15px 6%;
         }
 
@@ -126,9 +158,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            border: 1px solid rgba(255, 248, 235, 0.7);
         }
 
-        /* Bold BOSS-inspired Logo */
+        /* Bold BOSS-inspired Logo with Holiday Accent */
         .logo {
             font-size: 24px;
             font-weight: 800;
@@ -148,6 +181,13 @@
             font-weight: 800;
         }
 
+        .logo-holly {
+            color: var(--accent-pine);
+            font-size: 13px;
+            margin-left: 4px;
+            vertical-align: super;
+        }
+
         /* Slide-out Menu (Drawer) */
         .drawer-overlay {
             position: fixed;
@@ -155,7 +195,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(36, 29, 32, 0.38);
+            background: rgba(36, 25, 28, 0.42);
             backdrop-filter: blur(3px);
             visibility: hidden;
             opacity: 0;
@@ -179,7 +219,7 @@
             z-index: 1100;
             display: flex;
             flex-direction: column;
-            box-shadow: 5px 0 25px rgba(36, 29, 32, 0.1);
+            box-shadow: 5px 0 25px rgba(36, 25, 28, 0.12);
             border-right: 1px solid var(--border-color);
         }
 
@@ -190,8 +230,18 @@
         .drawer-header {
             padding: 20px 25px;
             display: flex;
-            justify-content: flex-start;
+            justify-content: space-between;
+            align-items: center;
             border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(90deg, rgba(30, 77, 59, 0.06), rgba(143, 45, 56, 0.06));
+        }
+
+        .drawer-brand-note {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-pine);
         }
 
         .drawer-close {
@@ -220,12 +270,13 @@
             font-size: 14px;
             font-weight: 400;
             border-bottom: 1px solid var(--border-color);
-            transition: background 0.2s, color 0.2s;
+            transition: background 0.2s, color 0.2s, padding-left 0.2s;
         }
 
         .drawer-links li a:hover {
             background: var(--surface-soft);
             color: var(--accent-berry);
+            padding-left: 30px;
         }
 
         /* Search Overlay Modal */
@@ -235,7 +286,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(251, 247, 245, 0.98);
+            background: rgba(251, 247, 244, 0.98);
             z-index: 2500;
             display: flex;
             flex-direction: column;
@@ -305,7 +356,8 @@
             width: 60px;
             height: 60px;
             object-fit: cover;
-            border-radius: 4px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
         }
 
         /* Views management */
@@ -316,12 +368,15 @@
             display: block;
         }
 
-        /* Full-Screen Hero Section with Warm Champagne/Nude Harmony */
+        /* Full-Screen Hero Section with Warm Holiday Velvet & Gold Harmony */
         .hero-banner-img {
             width: 100%;
             height: 100dvh;
             min-height: 580px;
-            background: linear-gradient(to bottom, rgba(251, 247, 245, 0.16), rgba(45, 31, 35, 0.56)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=1400') center/cover no-repeat;
+            background:
+                radial-gradient(circle at 50% 35%, rgba(198, 156, 83, 0.16), transparent 60%),
+                linear-gradient(to bottom, rgba(30, 77, 59, 0.28), rgba(44, 14, 20, 0.65)),
+                url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=1400') center/cover no-repeat;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -336,29 +391,38 @@
             font-size: 12px;
             letter-spacing: 4px;
             text-transform: uppercase;
-            color: #fff;
+            color: #fff8eb;
             font-weight: 700;
-            background: rgba(158, 90, 99, 0.9);
-            padding: 6px 16px;
+            background: linear-gradient(135deg, rgba(143, 45, 56, 0.92), rgba(30, 77, 59, 0.92));
+            padding: 7px 18px;
             border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.45);
+            border: 1px solid rgba(235, 199, 130, 0.65);
+            box-shadow: 0 6px 20px rgba(24, 10, 14, 0.28);
             transition: transform 0.5s var(--smooth-ease), opacity 0.5s ease;
         }
 
         .hero-title-main {
-            font-size: clamp(34px, 5.5vw, 60px);
+            font-family: 'Cinzel', 'Plus Jakarta Sans', serif;
+            font-size: clamp(34px, 5.5vw, 62px);
             font-weight: 800;
             letter-spacing: 3.5px;
             text-transform: uppercase;
-            color: #fff;
-            text-shadow: 0 4px 20px rgba(36, 29, 32, 0.25);
+            color: #fffdf9;
+            text-shadow: 0 4px 24px rgba(24, 10, 14, 0.45);
             margin-bottom: 4px;
             transition: transform 0.6s var(--smooth-ease), opacity 0.6s ease;
         }
 
+        .hero-subtitle-holiday {
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            color: rgba(255, 248, 235, 0.92);
+            max-width: 520px;
+        }
+
         .shop-now-btn {
-            background: var(--accent-berry);
-            color: #fff;
+            background: linear-gradient(135deg, var(--accent-berry), var(--accent-hover));
+            color: #fff8eb;
             padding: 16px 40px;
             text-decoration: none;
             font-size: 12px;
@@ -366,17 +430,19 @@
             letter-spacing: 2.5px;
             text-transform: uppercase;
             border-radius: 4px;
+            border: 1px solid rgba(235, 199, 130, 0.55);
             transition: all 0.35s var(--smooth-ease);
-            box-shadow: 0 6px 20px rgba(158, 90, 99, 0.35);
+            box-shadow: 0 8px 24px rgba(143, 45, 56, 0.38);
             margin-top: 8px;
             cursor: pointer;
         }
 
         .shop-now-btn:hover {
-            background: var(--card-bg);
+            background: #fffdf9;
             color: var(--accent-berry);
+            border-color: var(--accent-gold);
             transform: translateY(-2px);
-            box-shadow: 0 10px 26px rgba(36, 29, 32, 0.18);
+            box-shadow: 0 12px 28px rgba(36, 25, 28, 0.22);
         }
 
         .scroll-hint {
@@ -384,7 +450,7 @@
             bottom: 24px;
             left: 50%;
             transform: translateX(-50%);
-            color: rgba(255, 255, 255, 0.94);
+            color: rgba(255, 248, 235, 0.95);
             font-size: 11px;
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -415,7 +481,8 @@
         /* Section Title */
         .section-title {
             text-align: center;
-            font-size: 18px;
+            font-family: 'Cinzel', 'Plus Jakarta Sans', serif;
+            font-size: 20px;
             font-weight: 700;
             letter-spacing: 3.5px;
             text-transform: uppercase;
@@ -423,7 +490,17 @@
             color: var(--text-main);
         }
 
-        /* Horizontal Scroll Container for Black Friday Specials */
+        .section-title::after {
+            content: '✦ 🎄 ✦';
+            display: block;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            letter-spacing: 6px;
+            color: var(--accent-gold);
+            margin-top: 8px;
+        }
+
+        /* Horizontal Scroll Container for Christmas Specials */
         .product-slider-container {
             padding: 0 6% 60px 6%;
             overflow-x: auto;
@@ -431,7 +508,7 @@
             scroll-snap-type: x mandatory;
             -webkit-overflow-scrolling: touch;
             scrollbar-width: thin;
-            scrollbar-color: var(--accent-blush) transparent;
+            scrollbar-color: var(--accent-gold) transparent;
         }
 
         .product-slider-container::-webkit-scrollbar {
@@ -439,7 +516,7 @@
         }
 
         .product-slider-container::-webkit-scrollbar-thumb {
-            background: var(--accent-blush);
+            background: var(--accent-gold);
             border-radius: 999px;
         }
 
@@ -456,14 +533,16 @@
         .brand-story-section {
             padding: 70px 8%;
             text-align: center;
-            background: var(--surface-soft);
+            background: linear-gradient(165deg, #f8efe9 0%, #f1e3dc 100%);
             max-width: 850px;
             margin: 40px auto;
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
+            border: 1px solid rgba(198, 156, 83, 0.45);
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(36, 25, 28, 0.04);
         }
 
         .brand-story-section h2 {
+            font-family: 'Cinzel', 'Plus Jakarta Sans', serif;
             font-size: 26px;
             font-weight: 800;
             letter-spacing: 3px;
@@ -474,10 +553,10 @@
 
         .brand-story-section h4 {
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: 2px;
             text-transform: uppercase;
-            color: var(--accent-berry);
+            color: var(--accent-pine);
             margin-bottom: 25px;
         }
 
@@ -491,8 +570,10 @@
         .hero-banner-img-2 {
             width: 100%;
             height: 550px;
-            background: linear-gradient(to bottom, rgba(251, 247, 245, 0.12), rgba(251, 247, 245, 0.55)), url('https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&q=80&w=1200') center/cover no-repeat;
+            background: linear-gradient(to bottom, rgba(30, 77, 59, 0.14), rgba(251, 247, 244, 0.65)), url('https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&q=80&w=1200') center/cover no-repeat;
             margin-bottom: 40px;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
         }
 
         /* Catalog View Styles */
@@ -519,6 +600,7 @@
         }
 
         .catalog-main-title {
+            font-family: 'Cinzel', 'Plus Jakarta Sans', serif;
             font-size: 24px;
             font-weight: 700;
             letter-spacing: 2px;
@@ -556,7 +638,7 @@
             height: 100%;
             background: var(--card-bg);
             z-index: 2200;
-            box-shadow: -5px 0 25px rgba(36, 29, 32, 0.12);
+            box-shadow: -5px 0 25px rgba(36, 25, 28, 0.12);
             transition: 0.35s ease;
             display: flex;
             flex-direction: column;
@@ -655,7 +737,7 @@
             overflow: hidden;
             margin-bottom: 12px;
             border: 1px solid var(--border-color);
-            box-shadow: 0 4px 16px rgba(36, 29, 32, 0.04);
+            box-shadow: 0 4px 16px rgba(36, 25, 28, 0.04);
             transition: border-color 0.3s ease, transform 0.35s var(--smooth-ease), box-shadow 0.35s var(--smooth-ease);
             position: relative;
         }
@@ -664,15 +746,16 @@
             position: absolute;
             top: 10px;
             left: 10px;
-            background: var(--accent-berry);
-            color: #fff;
+            background: linear-gradient(135deg, var(--accent-berry), var(--accent-pine));
+            color: #fff8eb;
             font-size: 9px;
             font-weight: 700;
-            padding: 3px 7px;
-            border-radius: 2px;
+            padding: 4px 8px;
+            border-radius: 3px;
             text-transform: uppercase;
             letter-spacing: 1px;
-            box-shadow: 0 2px 8px rgba(158, 90, 99, 0.28);
+            border: 1px solid rgba(235, 199, 130, 0.55);
+            box-shadow: 0 2px 8px rgba(36, 25, 28, 0.22);
             z-index: 2;
         }
 
@@ -699,8 +782,8 @@
         }
 
         .product-card:hover .product-img-box {
-            border-color: var(--accent-rosegold);
-            box-shadow: 0 10px 24px rgba(36, 29, 32, 0.08);
+            border-color: var(--accent-gold);
+            box-shadow: 0 10px 24px rgba(36, 25, 28, 0.09);
         }
 
         .product-img-box img {
@@ -744,7 +827,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(36, 29, 32, 0.46);
+            background: rgba(36, 25, 28, 0.48);
             backdrop-filter: blur(4px);
             display: flex;
             justify-content: center;
@@ -770,7 +853,7 @@
             padding: 28px;
             border-radius: 10px;
             position: relative;
-            box-shadow: 0 12px 35px rgba(36, 29, 32, 0.16);
+            box-shadow: 0 12px 35px rgba(36, 25, 28, 0.16);
         }
 
         .modal-close-btn {
@@ -889,7 +972,7 @@
             height: 100%;
             background: var(--card-bg);
             z-index: 1200;
-            box-shadow: -5px 0 25px rgba(36, 29, 32, 0.12);
+            box-shadow: -5px 0 25px rgba(36, 25, 28, 0.12);
             transition: 0.35s ease;
             display: flex;
             flex-direction: column;
@@ -906,6 +989,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            background: linear-gradient(90deg, rgba(143, 45, 56, 0.05), rgba(30, 77, 59, 0.05));
         }
 
         .cart-body {
@@ -960,7 +1044,7 @@
         }
 
         .coupon-box button {
-            background: var(--accent-berry);
+            background: var(--accent-pine);
             color: #fff;
             border: none;
             padding: 10px 16px;
@@ -973,7 +1057,7 @@
         }
 
         .coupon-box button:hover {
-            background: var(--accent-hover);
+            background: #15382b;
         }
 
         .coupon-status-msg {
@@ -988,7 +1072,7 @@
         }
 
         .coupon-status-msg.error {
-            color: #9e5a63;
+            color: #8f2d38;
         }
 
         .cart-summary {
@@ -1039,9 +1123,9 @@
             background: #1ebd59;
         }
 
-        /* Luxury VIP Club & Lead Generation Section */
+        /* Luxury Christmas VIP Club & Lead Generation Section */
         .vip-discount-section {
-            background: linear-gradient(135deg, #f7efec 0%, #efe2dc 100%);
+            background: linear-gradient(135deg, #f8efe9 0%, #f1e1da 50%, #ebf3ef 100%);
             padding: 80px 6%;
             text-align: center;
             border-top: 1px solid var(--border-color);
@@ -1056,9 +1140,9 @@
             top: -50px;
             left: 50%;
             transform: translateX(-50%);
-            width: 320px;
-            height: 110px;
-            background: radial-gradient(circle, rgba(184, 140, 101, 0.18) 0%, transparent 70%);
+            width: 340px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(198, 156, 83, 0.25) 0%, transparent 70%);
             z-index: 1;
         }
 
@@ -1073,7 +1157,7 @@
             display: inline-block;
             background: var(--card-bg);
             color: var(--accent-berry);
-            border: 1px solid var(--border-color);
+            border: 1px solid rgba(198, 156, 83, 0.6);
             padding: 6px 16px;
             border-radius: 20px;
             font-size: 11px;
@@ -1084,6 +1168,7 @@
         }
 
         .vip-discount-section h2 {
+            font-family: 'Cinzel', 'Plus Jakarta Sans', serif;
             font-size: clamp(22px, 3.5vw, 30px);
             font-weight: 800;
             letter-spacing: 2px;
@@ -1140,7 +1225,7 @@
 
         .vip-form button:hover {
             background: var(--accent-hover);
-            box-shadow: 0 4px 15px rgba(158, 90, 99, 0.25);
+            box-shadow: 0 4px 15px rgba(143, 45, 56, 0.25);
         }
 
         .vip-success-box {
@@ -1167,10 +1252,10 @@
 
         /* Footer */
         footer {
-            border-top: 1px solid var(--border-color);
+            border-top: 2px solid rgba(198, 156, 83, 0.45);
             padding: 40px 6%;
             text-align: center;
-            background: var(--surface-soft);
+            background: linear-gradient(180deg, var(--surface-soft) 0%, #ede0d9 100%);
         }
 
         .footer-content {
@@ -1222,8 +1307,10 @@
 </head>
 <body>
 
+    <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
     <div class="top-announcement" id="topAnnouncement">
-        ✦ BLACK FRIDAY EXCLUSIVE EVENT — LIMITED TIME OFFERS ✦
+        🎄 MERRY CHRISTMAS EDITION — FESTIVE HOLIDAY OFFERS &amp; GIFT PICKS ✨
     </div>
 
     <!-- Header -->
@@ -1231,7 +1318,7 @@
         <div class="menu-icon" onclick="toggleDrawer()">
             <i class="fa-solid fa-bars"></i>
         </div>
-        <a href="#" class="logo" onclick="goHome(); return false;">eBOSS<span>.</span></a>
+        <a href="#" class="logo" onclick="goHome(); return false;">eBOSS<span>.</span><i class="fa-solid fa-holly-berry logo-holly"></i></a>
         <div class="header-right">
             <div class="search-icon" onclick="toggleSearch()">
                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -1247,6 +1334,7 @@
     <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
     <div class="drawer" id="sideDrawer">
         <div class="drawer-header">
+            <span class="drawer-brand-note"><i class="fa-solid fa-snowflake"></i> Christmas Edit</span>
             <button class="drawer-close" onclick="toggleDrawer()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <ul class="drawer-links">
@@ -1263,7 +1351,7 @@
     <!-- Search Modal -->
     <div class="search-modal" id="searchModal">
         <div class="search-top">
-            <a href="#" class="logo" onclick="toggleSearch(); return false;">eBOSS<span>.</span></a>
+            <a href="#" class="logo" onclick="toggleSearch(); return false;">eBOSS<span>.</span><i class="fa-solid fa-holly-berry logo-holly"></i></a>
             <button class="drawer-close" onclick="toggleSearch()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="search-input-box">
@@ -1271,7 +1359,7 @@
             <input type="text" id="searchInput" placeholder="Kërko produkt..." oninput="handleSearch(this.value)">
         </div>
         <div class="search-results" id="searchResults">
-            <p style="color: #6f6066; text-align: center; margin-top: 30px; font-size: 14px;">Shkruani emrin e produktit për të kërkuar...</p>
+            <p style="color: #6d585e; text-align: center; margin-top: 30px; font-size: 14px;">Shkruani emrin e produktit për të kërkuar...</p>
         </div>
     </div>
 
@@ -1279,11 +1367,11 @@
     <div class="drawer-overlay" id="cartOverlay" onclick="toggleCart()"></div>
     <div class="cart-drawer" id="cartDrawer">
         <div class="cart-header">
-            <h3>Shporta Juaj</h3>
+            <h3>Shporta Juaj 🎄</h3>
             <button class="drawer-close" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="cart-body" id="cartBody">
-            <p style="color: #6f6066; font-size: 13px; text-align: center; margin-top: 40px;">Shporta është boshe.</p>
+            <p style="color: #6d585e; font-size: 13px; text-align: center; margin-top: 40px;">Shporta është boshe.</p>
         </div>
         <div class="cart-footer" id="cartFooter" style="display: none;">
             <!-- Kodi i Uljes -->
@@ -1306,7 +1394,7 @@
     <div class="drawer-overlay" id="filterOverlay" onclick="toggleFilterDrawer()"></div>
     <div class="filter-drawer" id="filterDrawer">
         <div class="filter-header">
-            <h3>Filter & Sort</h3>
+            <h3>Filter &amp; Sort</h3>
             <button class="drawer-close" onclick="toggleFilterDrawer()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         
@@ -1334,8 +1422,9 @@
     <!-- ================= 1. HOME VIEW ================= -->
     <div id="homeView" class="page-view active">
         <div class="hero-banner-img" id="heroBanner">
-            <span class="hero-tag" id="heroTag">BLACK FRIDAY COLLECTION 2026</span>
-            <h1 class="hero-title-main" id="heroTitle">Elegancë & Stil</h1>
+            <span class="hero-tag" id="heroTag">CHRISTMAS COLLECTION 2026</span>
+            <h1 class="hero-title-main" id="heroTitle">Elegancë &amp; Stil</h1>
+            <p class="hero-subtitle-holiday">Dhurata festive dhe silueta ikonikë për ditët më të ngrohta të dimrit.</p>
             <a href="#catalog" class="shop-now-btn" onclick="openCatalog('all'); return false;">Shop Collection</a>
             <a href="#black-friday-specials" class="scroll-hint" id="scrollHint">
                 <span>Scroll</span>
@@ -1344,14 +1433,14 @@
         </div>
 
         <div class="below-hero-content" id="black-friday-specials">
-            <div class="section-title reveal-on-scroll">Black Friday Specials</div>
+            <div class="section-title reveal-on-scroll">Christmas Specials</div>
 
             <!-- Scroll horizontal me UGG Tazz dhe UGG Low në stok -->
             <div class="product-slider-container reveal-on-scroll">
                 <div class="product-slider" id="homeSlider">
                     <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Dark Brown', 'ALL 2,900.00', 'Images1/ugg3.jpeg', false)">
                         <div class="product-img-box">
-                            <span class="bf-card-badge">BLACK FRIDAY</span>
+                            <span class="bf-card-badge">CHRISTMAS PICK</span>
                             <img src="Images1/ugg3.jpeg" alt="UGG Tazz - Dark Brown">
                         </div>
                         <div class="product-name">UGG Tazz - Dark Brown</div>
@@ -1360,7 +1449,7 @@
 
                     <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Black', 'ALL 2,900.00', 'Images1/ugg2.jpeg', false)">
                         <div class="product-img-box">
-                            <span class="bf-card-badge">BLACK FRIDAY</span>
+                            <span class="bf-card-badge">CHRISTMAS PICK</span>
                             <img src="Images1/ugg2.jpeg" alt="UGG Tazz - Black">
                         </div>
                         <div class="product-name">UGG Tazz - Black</div>
@@ -1369,7 +1458,7 @@
 
                     <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Brown', 'ALL 2,900.00', 'Images1/ugg4.jpeg', false)">
                         <div class="product-img-box">
-                            <span class="bf-card-badge">BLACK FRIDAY</span>
+                            <span class="bf-card-badge">CHRISTMAS PICK</span>
                             <img src="Images1/ugg4.jpeg" alt="UGG Tazz - Brown">
                         </div>
                         <div class="product-name">UGG Tazz - Brown</div>
@@ -1378,7 +1467,7 @@
 
                     <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low Brown', 'ALL 2,900.00', 'Images1/ugglow1.jpeg', false)">
                         <div class="product-img-box">
-                            <span class="bf-card-badge">BLACK FRIDAY</span>
+                            <span class="bf-card-badge">CHRISTMAS PICK</span>
                             <img src="Images1/ugglow1.jpeg" alt="UGG Low Brown">
                         </div>
                         <div class="product-name">UGG Low Brown</div>
@@ -1387,7 +1476,7 @@
 
                     <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low Beige', 'ALL 2,900.00', 'Images1/ugglow3.jpeg', false)">
                         <div class="product-img-box">
-                            <span class="bf-card-badge">BLACK FRIDAY</span>
+                            <span class="bf-card-badge">CHRISTMAS PICK</span>
                             <img src="Images1/ugglow3.jpeg" alt="UGG Low Beige">
                         </div>
                         <div class="product-name">UGG Low Beige</div>
@@ -1396,7 +1485,7 @@
 
                     <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low Black', 'ALL 2,900.00', 'Images1/ugglow4.jpeg', false)">
                         <div class="product-img-box">
-                            <span class="bf-card-badge">BLACK FRIDAY</span>
+                            <span class="bf-card-badge">CHRISTMAS PICK</span>
                             <img src="Images1/ugglow4.jpeg" alt="UGG Low Black">
                         </div>
                         <div class="product-name">UGG Low Black</div>
@@ -1409,7 +1498,7 @@
             <div id="allProductsSource" style="display: none;">
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low Brown', 'ALL 2,900.00', 'Images1/ugglow1.jpeg', false)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <img src="Images1/ugglow1.jpeg" alt="UGG Low Brown">
                     </div>
                     <div class="product-name">UGG Low Brown</div>
@@ -1419,7 +1508,7 @@
                 <!-- UGG Low Dark Brown (OUT OF STOCK) -->
                 <div class="product-card out-of-stock" data-brand="UGG" data-price="2900" data-oos="true" onclick="openProductModal('UGG Low Dark Brown', 'ALL 2,900.00', 'Images1/ugglow2.jpeg', true)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <span class="oos-badge">OUT OF STOCK</span>
                         <img src="Images1/ugglow2.jpeg" alt="UGG Low Dark Brown">
                     </div>
@@ -1430,7 +1519,7 @@
                 <!-- UGG Low Beige (IN STOCK) -->
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low Beige', 'ALL 2,900.00', 'Images1/ugglow3.jpeg', false)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <img src="Images1/ugglow3.jpeg" alt="UGG Low Beige">
                     </div>
                     <div class="product-name">UGG Low Beige</div>
@@ -1440,7 +1529,7 @@
                 <!-- UGG Low Black (IN STOCK) -->
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low Black', 'ALL 2,900.00', 'Images1/ugglow4.jpeg', false)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <img src="Images1/ugglow4.jpeg" alt="UGG Low Black">
                     </div>
                     <div class="product-name">UGG Low Black</div>
@@ -1450,7 +1539,7 @@
                 <!-- Nike Air Force (3,000 ALL) -->
                 <div class="product-card" data-brand="Nike" data-price="3000" data-oos="false" onclick="openProductModal('Nike AF1', 'ALL 3,000.00', 'Images1/nikeaf1.jpeg', false)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <img src="Images1/nikeaf1.jpeg" alt="Nike AF1">
                     </div>
                     <div class="product-name">Nike AF1</div>
@@ -1459,7 +1548,7 @@
 
                 <div class="product-card" data-brand="Nike" data-price="3500" data-oos="false" onclick="openProductModal('Nike Dunk Burgunday', 'ALL 3,500.00', 'Images1/dunk2.jpeg', false)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <img src="Images1/dunk2.jpeg" alt="Nike Dunk Burgunday">
                     </div>
                     <div class="product-name">Nike Dunk Burgunday</div>
@@ -1468,7 +1557,7 @@
 
                 <div class="product-card out-of-stock" data-brand="Adidas" data-price="3500" data-oos="true" onclick="openProductModal('Adidas Spezial-Brown', 'ALL 3,500.00', 'Images1/adidas2.jpeg', true)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <span class="oos-badge">OUT OF STOCK</span>
                         <img src="Images1/adidas2.jpeg" alt="Adidas Spezial-Brown">
                     </div>
@@ -1478,7 +1567,7 @@
 
                 <div class="product-card" data-brand="Jordan" data-price="3500" data-oos="false" onclick="openProductModal('Jordan 1- Black', 'ALL 3,500.00', 'Images1/Jordan2.jpeg', false)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <img src="Images1/Jordan2.jpeg" alt="Jordan 1- Black">
                     </div>
                     <div class="product-name">Jordan 1- Black</div>
@@ -1487,7 +1576,7 @@
 
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Dark Brown', 'ALL 2,900.00', 'Images1/ugg3.jpeg', false)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <img src="Images1/ugg3.jpeg" alt="UGG Tazz - Dark Brown">
                     </div>
                     <div class="product-name">UGG Tazz - Dark Brown</div>
@@ -1496,7 +1585,7 @@
 
                 <div class="product-card" data-brand="New Balance" data-price="3500" data-oos="false" onclick="openProductModal('New Balance 1', 'ALL 3,500.00', 'Images1/newbalance2.jpeg', false)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <img src="Images1/newbalance2.jpeg" alt="New Balance 1">
                     </div>
                     <div class="product-name">New Balance 1</div>
@@ -1505,7 +1594,7 @@
 
                 <div class="product-card out-of-stock" data-brand="Adidas" data-price="3500" data-oos="true" onclick="openProductModal('Adidas Spezial-Dark Blue', 'ALL 3,500.00', 'Images1/adidas1.jpeg', true)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <span class="oos-badge">OUT OF STOCK</span>
                         <img src="Images1/adidas1.jpeg" alt="Adidas Spezial-Dark Blue">
                     </div>
@@ -1515,7 +1604,7 @@
 
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Beige', 'ALL 2,900.00', 'Images1/uggll1.jpeg', false)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <img src="Images1/uggll1.jpeg" alt="UGG Beige">
                     </div>
                     <div class="product-name">UGG Beige</div>
@@ -1524,7 +1613,7 @@
 
                 <div class="product-card" data-brand="Nike" data-price="3500" data-oos="false" onclick="openProductModal('Nike Dunk White', 'ALL 3,500.00', 'Images1/dunk1.jpeg', false)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <img src="Images1/dunk1.jpeg" alt="Nike Dunk White">
                     </div>
                     <div class="product-name">Nike Dunk White</div>
@@ -1533,7 +1622,7 @@
 
                 <div class="product-card" data-brand="Jordan" data-price="3500" data-oos="false" onclick="openProductModal('Jordan 1-Skye Blue', 'ALL 3,500.00', 'Images1/Jordan1.jpeg', false)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <img src="Images1/Jordan1.jpeg" alt="Jordan 1-Skye Blue">
                     </div>
                     <div class="product-name">Jordan 1-Skye Blue</div>
@@ -1542,7 +1631,7 @@
 
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Dark Brown', 'ALL 2,900.00', 'Images1/ugg1.jpeg', false)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <img src="Images1/ugg1.jpeg" alt="UGG Tazz - Dark Brown">
                     </div>
                     <div class="product-name">UGG Tazz - Dark Brown</div>
@@ -1551,7 +1640,7 @@
 
                 <div class="product-card out-of-stock" data-brand="Adidas" data-price="3500" data-oos="true" onclick="openProductModal('Adidas Spezial-Red', 'ALL 3,500.00', 'Images1/adidas3.jpeg', true)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <span class="oos-badge">OUT OF STOCK</span>
                         <img src="Images1/adidas3.jpeg" alt="Adidas Spezial-Red">
                     </div>
@@ -1561,7 +1650,7 @@
 
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Brown', 'ALL 2,900.00', 'Images1/uggll2.jpeg', false)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <img src="Images1/uggll2.jpeg" alt="UGG Brown">
                     </div>
                     <div class="product-name">UGG Brown</div>
@@ -1570,7 +1659,7 @@
 
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Black', 'ALL 2,900.00', 'Images1/ugg2.jpeg', false)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <img src="Images1/ugg2.jpeg" alt="UGG Tazz - Black">
                     </div>
                     <div class="product-name">UGG Tazz - Black</div>
@@ -1579,7 +1668,7 @@
 
                 <div class="product-card" data-brand="Nike" data-price="3500" data-oos="false" onclick="openProductModal('Nike Dunk Pink', 'ALL 3,500.00', 'Images1/dunk3.jpeg', false)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <img src="Images1/dunk3.jpeg" alt="Nike Dunk Pink">
                     </div>
                     <div class="product-name">Nike Dunk Pink</div>
@@ -1588,7 +1677,7 @@
 
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Brown', 'ALL 2,900.00', 'Images1/ugg4.jpeg', false)">
                     <div class="product-img-box">
-                        <span class="bf-card-badge">BLACK FRIDAY</span>
+                        <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <img src="Images1/ugg4.jpeg" alt="UGG Tazz - Brown">
                     </div>
                     <div class="product-name">UGG Tazz - Brown</div>
@@ -1598,7 +1687,7 @@
                  
             <div class="brand-story-section reveal-on-scroll">
                 <h2>eBOSS Brand</h2>
-                <h4>Designed for your everyday style</h4>
+                <h4>Designed for your everyday &amp; festive style</h4>
                 <p>eBOSS is built around carefully curated sneaker collections, designed for effortless everyday style and long-lasting comfort. Each pair is selected with attention to detail, quality and wearability. Our goal is to offer sneakers that feel as good as they look. We introduce new styles weekly, bringing you the latest releases and the most in-demand viral sneaker trends.</p>
             </div>
 
@@ -1610,7 +1699,7 @@
     <div id="catalogView" class="page-view">
         <div class="catalog-container">
             <div class="breadcrumb-path">
-                <a href="#" onclick="goHome(); return false;">Home</a> > <span id="breadcrumbCategory">All Products</span>
+                <a href="#" onclick="goHome(); return false;">Home</a> &gt; <span id="breadcrumbCategory">All Products</span>
             </div>
 
             <div class="catalog-header-top">
@@ -1619,7 +1708,7 @@
 
             <div class="catalog-meta-bar">
                 <span id="productCount">0 products</span>
-                <button class="filter-sort-btn" onclick="toggleFilterDrawer()">Filter & Sort</button>
+                <button class="filter-sort-btn" onclick="toggleFilterDrawer()">Filter &amp; Sort</button>
             </div>
 
             <div class="product-grid" id="catalogGrid"></div>
@@ -1662,12 +1751,12 @@
         </div>
     </div>
 
-    <!-- Luxury VIP Club & Special Code Section -->
+    <!-- Luxury Christmas VIP Club & Special Code Section -->
     <div class="vip-discount-section reveal-on-scroll">
         <div class="vip-discount-container">
-            <span class="vip-badge-tag"><i class="fa-solid fa-crown"></i> eBOSS VIP CLUB</span>
+            <span class="vip-badge-tag"><i class="fa-solid fa-gifts"></i> eBOSS CHRISTMAS VIP CLUB</span>
             <h2>Zbuloni Kodin Tuaj Special</h2>
-            <p>Bëhuni pjesë e klientëve tanë VIP për këtë Black Friday! Shkruani email-in tuaj për të marrë menjëherë kodin tuaj personal dhe aksesin në ofertat ekskluzive të sezonit.</p>
+            <p>Bëhuni pjesë e klientëve tanë VIP për këtë sezon Krishtlindjesh! Shkruani email-in tuaj për të marrë menjëherë kodin tuaj personal dhe aksesin në ofertat festive të sezonit.</p>
             <form class="vip-form" onsubmit="handleVipSubmit(event)">
                 <input type="email" id="vipEmail" placeholder="Adresa juaj e e-mailit..." required>
                 <button type="submit" id="vipBtn">Merr Kodin</button>
@@ -1679,7 +1768,7 @@
     <!-- Footer -->
     <footer>
         <div class="footer-content">
-            <p>&copy; 2026 All rights reserved to eBOSS brand</p>
+            <p>&copy; 2026 All rights reserved to eBOSS brand 🎄</p>
             <div class="footer-socials">
                 <a href="tel:+18194867873" title="Phone"><i class="fa-solid fa-phone"></i></a>
                 <a href="https://instagram.com/eboss_brand_al" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -1701,6 +1790,7 @@
         let lastScrollY = window.scrollY;
 
         window.addEventListener('DOMContentLoaded', () => {
+            initHolidaySnow();
             updateCartUI();
             initScrollEffects();
             if (currentView === 'catalog') {
@@ -1709,6 +1799,23 @@
                 goHome(false);
             }
         });
+
+        function initHolidaySnow() {
+            const snowLayer = document.getElementById('snowLayer');
+            if (!snowLayer) return;
+            const flakesCount = 18;
+            for (let i = 0; i < flakesCount; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+                flake.innerText = i % 3 === 0 ? '✦' : '❄';
+                flake.style.left = `${(i * 5.7) % 100}%`;
+                flake.style.fontSize = `${10 + (i % 4) * 3}px`;
+                flake.style.opacity = `${0.35 + (i % 4) * 0.14}`;
+                flake.style.animationDuration = `${9 + (i % 6) * 2.2}s`;
+                flake.style.animationDelay = `${-(i * 1.4)}s`;
+                snowLayer.appendChild(flake);
+            }
+        }
 
         function initScrollEffects() {
             const header = document.getElementById('mainHeader');
@@ -1856,321 +1963,4 @@
             });
 
             if (sortVal === 'low-high') {
-                filtered.sort((a, b) => parseFloat(a.getAttribute('data-price')) - parseFloat(b.getAttribute('data-price')));
-            } else if (sortVal === 'high-low') {
-                filtered.sort((a, b) => parseFloat(b.getAttribute('data-price')) - parseFloat(a.getAttribute('data-price')));
-            }
-
-            catalogGrid.innerHTML = '';
-            filtered.forEach(card => {
-                catalogGrid.appendChild(card.cloneNode(true));
-            });
-
-            productCount.innerText = `${filtered.length} products`;
-        }
-
-        function applyFilters() {
-            renderCatalogProducts();
-            toggleFilterDrawer();
-        }
-
-        function handleSearch(query) {
-            const resultsContainer = document.getElementById('searchResults');
-            const allCards = document.querySelectorAll('#allProductsSource .product-card');
-            
-            if(!query.trim()) {
-                resultsContainer.innerHTML = '<p style="color: #6f6066; text-align: center; margin-top: 30px; font-size: 14px;">Shkruani emrin e produktit për të kërkuar...</p>';
-                return;
-            }
-
-            let html = '';
-            allCards.forEach(card => {
-                const name = card.querySelector('.product-name').innerText;
-                const priceFull = card.querySelector('.product-price').innerText;
-                const price = priceFull.split(' ')[0] + ' ' + priceFull.split(' ')[1];
-                const img = card.querySelector('img').src;
-                const brand = card.getAttribute('data-brand');
-                const isOos = card.getAttribute('data-oos') === 'true';
-
-                if(name.toLowerCase().includes(query.toLowerCase()) || brand.toLowerCase().includes(query.toLowerCase())) {
-                    html += `
-                        <div class="search-result-item" onclick="toggleSearch(); openProductModal('${name}', '${price}', '${img}', ${isOos})">
-                            <img src="${img}" alt="${name}" style="${isOos ? 'opacity: 0.45;' : ''}">
-                            <div>
-                                <h4 style="font-size: 14px; font-weight: 500;">${name} ${isOos ? '<span style="color:#9e5a63; font-size:11px; margin-left:6px;">(Out of Stock)</span>' : ''}</h4>
-                                <p style="font-size: 12px; color: var(--accent-berry); font-weight: 600;">${price}</p>
-                            </div>
-                        </div>
-                    `;
-                }
-            });
-
-            resultsContainer.innerHTML = html || '<p style="color: #6f6066; text-align: center; margin-top: 30px; font-size: 14px;">Nuk u gjet asnjë produkt.</p>';
-        }
-
-        function openProductModal(title, priceFull, imgSrc, isOutOfStock = false) {
-            const cleanPrice = priceFull.includes('ALL') ? priceFull.split('ALL')[1].trim() : priceFull;
-            const finalPriceFormatted = 'ALL ' + cleanPrice.split(' ')[0];
-
-            currentProduct = { title, price: finalPriceFormatted, imgSrc, isOutOfStock };
-            document.getElementById('modalTitle').innerText = title;
-            document.getElementById('modalPrice').innerText = finalPriceFormatted;
-            document.getElementById('modalImg').src = imgSrc;
-            document.getElementById('qtyValue').innerText = '1';
-            document.getElementById('sizeSelect').value = '';
-
-            const addBtn = document.getElementById('modalAddBtn');
-            const sizeSelect = document.getElementById('sizeSelect');
-
-            if (isOutOfStock) {
-                addBtn.disabled = true;
-                addBtn.innerText = 'Out of Stock';
-                sizeSelect.disabled = true;
-            } else {
-                addBtn.disabled = false;
-                addBtn.innerText = 'Add to Cart';
-                sizeSelect.disabled = false;
-            }
-
-            document.getElementById('productModal').classList.add('active');
-        }
-
-        function closeProductModal() {
-            document.getElementById('productModal').classList.remove('active');
-        }
-
-        function closeModalOutside(e) {
-            if (e.target.id === 'productModal') {
-                closeProductModal();
-            }
-        }
-
-        function incrementQty() {
-            if (currentProduct.isOutOfStock) return;
-            let qty = document.getElementById('qtyValue');
-            qty.innerText = parseInt(qty.innerText) + 1;
-        }
-
-        function decrementQty() {
-            if (currentProduct.isOutOfStock) return;
-            let qty = document.getElementById('qtyValue');
-            let current = parseInt(qty.innerText);
-            if (current > 1) {
-                qty.innerText = current - 1;
-            }
-        }
-
-        function parsePriceValue(priceStr) {
-            if (typeof priceStr === 'number') return priceStr;
-            let cleaned = priceStr.replace(/,/g, '').replace(/[^0-9.]/g, '');
-            return parseFloat(cleaned) || 0;
-        }
-
-        function formatCurrency(amount) {
-            return 'ALL ' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        }
-
-        function addToCart() {
-            if (currentProduct.isOutOfStock) return;
-
-            let size = document.getElementById('sizeSelect').value;
-            if (!size) {
-                alert('Ju lutemi zgjidhni masën (Size) para se të vazhdoni!');
-                return;
-            }
-            let quantity = parseInt(document.getElementById('qtyValue').innerText);
-
-            cart.push({
-                title: currentProduct.title,
-                price: currentProduct.price,
-                size: size,
-                quantity: quantity
-            });
-
-            localStorage.setItem('eboss_cart', JSON.stringify(cart));
-            updateCartUI();
-            closeProductModal();
-            toggleCart();
-        }
-
-        function applyCoupon() {
-            const input = document.getElementById('couponInput');
-            const msgBox = document.getElementById('couponStatusMsg');
-            if (!input) return;
-
-            const code = input.value.trim().toUpperCase();
-
-            if (code === 'EBOSS10') {
-                discountPercent = 0.10;
-                appliedCouponCode = 'EBOSS10';
-                localStorage.setItem('eboss_discount', '0.10');
-                localStorage.setItem('eboss_coupon_code', 'EBOSS10');
-                
-                msgBox.className = 'coupon-status-msg success';
-                msgBox.style.display = 'block';
-                msgBox.innerText = 'Kodi EBOSS10 u aplikua me sukses!';
-            } else {
-                discountPercent = 0;
-                appliedCouponCode = '';
-                localStorage.removeItem('eboss_discount');
-                localStorage.removeItem('eboss_coupon_code');
-
-                msgBox.className = 'coupon-status-msg error';
-                msgBox.style.display = 'block';
-                msgBox.innerText = 'Kodi i uljes nuk është i vlefshëm.';
-            }
-
-            updateCartUI();
-        }
-
-        function updateCartUI() {
-            const cartBody = document.getElementById('cartBody');
-            const cartCount = document.getElementById('cartCount');
-            const cartFooter = document.getElementById('cartFooter');
-            const cartSummary = document.getElementById('cartSummary');
-            const couponInput = document.getElementById('couponInput');
-            const couponMsg = document.getElementById('couponStatusMsg');
-
-            let totalItemsCount = 0;
-            cart.forEach(item => totalItemsCount += item.quantity);
-            cartCount.innerText = totalItemsCount;
-
-            if (cart.length === 0) {
-                cartBody.innerHTML = '<p style="color: #6f6066; font-size: 13px; text-align: center; margin-top: 40px;">Shporta është boshe.</p>';
-                cartFooter.style.display = 'none';
-                return;
-            }
-
-            let html = '';
-            let subtotal = 0;
-
-            cart.forEach((item, index) => {
-                let itemPriceNum = parsePriceValue(item.price);
-                let itemTotal = itemPriceNum * item.quantity;
-                subtotal += itemTotal;
-
-                html += `
-                    <div class="cart-item">
-                        <div class="cart-item-info">
-                            <h4>${item.title}</h4>
-                            <p>Masa: ${item.size} | Sasia: ${item.quantity}</p>
-                            <p style="color: var(--accent-berry); font-weight:600;">${item.price}</p>
-                        </div>
-                        <i class="fa-solid fa-trash" style="cursor: pointer; color: #6f6066; font-size: 14px;" onclick="removeFromCart(${index})"></i>
-                    </div>
-                `;
-            });
-
-            cartBody.innerHTML = html;
-            cartFooter.style.display = 'block';
-
-            // Transporti: FALAS për blerje mbi 10,000 ALL, përndryshe 200 ALL
-            let shippingFee = (subtotal >= 10000 || subtotal === 0) ? 0 : 200;
-            let discountAmount = subtotal * discountPercent;
-            let grandTotal = subtotal - discountAmount + shippingFee;
-
-            if (appliedCouponCode === 'EBOSS10') {
-                if (couponInput && !couponInput.value) couponInput.value = 'EBOSS10';
-                if (couponMsg) {
-                    couponMsg.className = 'coupon-status-msg success';
-                    couponMsg.style.display = 'block';
-                    couponMsg.innerText = 'Kodi EBOSS10 është aktiv.';
-                }
-            } else {
-                if (couponMsg && couponMsg.className !== 'coupon-status-msg error') {
-                    couponMsg.style.display = 'none';
-                }
-            }
-
-            let summaryHtml = `
-                <div class="cart-summary-row">
-                    <span>Nëntotali:</span>
-                    <span>${formatCurrency(subtotal)}</span>
-                </div>
-            `;
-
-            if (discountAmount > 0) {
-                summaryHtml += `
-                    <div class="cart-summary-row discount-row">
-                        <span>Bonus (${appliedCouponCode}):</span>
-                        <span>-${formatCurrency(discountAmount)}</span>
-                    </div>
-                `;
-            }
-
-            if (subtotal >= 10000) {
-                summaryHtml += `
-                    <div class="cart-summary-row" style="color: #15803d; font-weight: 600;">
-                        <span>Transporti (Blerje mbi 10,000 ALL):</span>
-                        <span>FALAS</span>
-                    </div>
-                `;
-            } else {
-                summaryHtml += `
-                    <div class="cart-summary-row">
-                        <span>Transporti:</span>
-                        <span>${formatCurrency(shippingFee)}</span>
-                    </div>
-                `;
-            }
-
-            summaryHtml += `
-                <div class="cart-summary-row total-row">
-                    <span>TOTALI:</span>
-                    <span>${formatCurrency(grandTotal)}</span>
-                </div>
-            `;
-
-            cartSummary.innerHTML = summaryHtml;
-
-            // Mesazhi i WhatsApp
-            let whatsappText = "Përshëndetje, dëshiroj të bëj këtë porosi nga eBOSS Brand:\n\n";
-
-            cart.forEach((item) => {
-                whatsappText += `- ${item.title} (Masa: ${item.size}, Sasia: ${item.quantity}) - ${item.price}\n`;
-            });
-
-            whatsappText += `\n------------------------------\n`;
-            whatsappText += `Nëntotali: ${formatCurrency(subtotal)}\n`;
-            
-            if (discountAmount > 0) {
-                whatsappText += `Kodi (${appliedCouponCode}): -${formatCurrency(discountAmount)}\n`;
-            }
-
-            if (subtotal >= 10000) {
-                whatsappText += `Transporti: FALAS (Blerje mbi 10,000 ALL)\n`;
-            } else {
-                whatsappText += `Transporti: ${formatCurrency(shippingFee)}\n`;
-            }
-
-            whatsappText += `------------------------------\n`;
-            whatsappText += `TOTALI PËRFUNDIMTAR: ${formatCurrency(grandTotal)}`;
-
-            let encodedMessage = encodeURIComponent(whatsappText);
-            document.getElementById('whatsappBtn').href = `https://wa.me/18194867873?text=${encodedMessage}`;
-        }
-
-        function removeFromCart(index) {
-            cart.splice(index, 1);
-            localStorage.setItem('eboss_cart', JSON.stringify(cart));
-            updateCartUI();
-        }
-
-        function handleVipSubmit(e) {
-            e.preventDefault();
-            const emailInput = document.getElementById('vipEmail');
-            const successBox = document.getElementById('vipSuccess');
-
-            if (emailInput && emailInput.value) {
-                const userEmail = emailInput.value.trim();
-                
-                successBox.style.display = 'block';
-                successBox.className = 'vip-success-box';
-                successBox.innerHTML = `Urime <strong>${userEmail}</strong>! Ju u regjistruat me sukses në VIP Club.<br>Kodi juaj personal është: <strong>EBOSS10</strong>`;
-
-                emailInput.value = '';
-            }
-        }
-    </script>
-</body>
-</html>
+                filtered.sort((a, b) => parseFloat(a.getAttribute('data-price')) - parseFloat(b.getAttribute
