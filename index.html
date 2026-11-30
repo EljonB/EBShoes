@@ -1963,4 +1963,321 @@
             });
 
             if (sortVal === 'low-high') {
-                filtered.sort((a, b) => parseFloat(a.getAttribute('data-price')) - parseFloat(b.getAttribute
+                filtered.sort((a, b) => parseFloat(a.getAttribute('data-price')) - parseFloat(b.getAttribute('data-price')));
+            } else if (sortVal === 'high-low') {
+                filtered.sort((a, b) => parseFloat(b.getAttribute('data-price')) - parseFloat(a.getAttribute('data-price')));
+            }
+
+            catalogGrid.innerHTML = '';
+            filtered.forEach(card => {
+                catalogGrid.appendChild(card.cloneNode(true));
+            });
+
+            productCount.innerText = `${filtered.length} products`;
+        }
+
+        function applyFilters() {
+            renderCatalogProducts();
+            toggleFilterDrawer();
+        }
+
+        function handleSearch(query) {
+            const resultsContainer = document.getElementById('searchResults');
+            const allCards = document.querySelectorAll('#allProductsSource .product-card');
+            
+            if(!query.trim()) {
+                resultsContainer.innerHTML = '<p style="color: #6d585e; text-align: center; margin-top: 30px; font-size: 14px;">Shkruani emrin e produktit për të kërkuar...</p>';
+                return;
+            }
+
+            let html = '';
+            allCards.forEach(card => {
+                const name = card.querySelector('.product-name').innerText;
+                const priceFull = card.querySelector('.product-price').innerText;
+                const price = priceFull.split(' ')[0] + ' ' + priceFull.split(' ')[1];
+                const img = card.querySelector('img').src;
+                const brand = card.getAttribute('data-brand');
+                const isOos = card.getAttribute('data-oos') === 'true';
+
+                if(name.toLowerCase().includes(query.toLowerCase()) || brand.toLowerCase().includes(query.toLowerCase())) {
+                    html += `
+                        <div class="search-result-item" onclick="toggleSearch(); openProductModal('${name}', '${price}', '${img}', ${isOos})">
+                            <img src="${img}" alt="${name}" style="${isOos ? 'opacity: 0.45;' : ''}">
+                            <div>
+                                <h4 style="font-size: 14px; font-weight: 500;">${name} ${isOos ? '<span style="color:#8f2d38; font-size:11px; margin-left:6px;">(Out of Stock)</span>' : ''}</h4>
+                                <p style="font-size: 12px; color: var(--accent-berry); font-weight: 600;">${price}</p>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            resultsContainer.innerHTML = html || '<p style="color: #6d585e; text-align: center; margin-top: 30px; font-size: 14px;">Nuk u gjet asnjë produkt.</p>';
+        }
+
+        function openProductModal(title, priceFull, imgSrc, isOutOfStock = false) {
+            const cleanPrice = priceFull.includes('ALL') ? priceFull.split('ALL')[1].trim() : priceFull;
+            const finalPriceFormatted = 'ALL ' + cleanPrice.split(' ')[0];
+
+            currentProduct = { title, price: finalPriceFormatted, imgSrc, isOutOfStock };
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalPrice').innerText = finalPriceFormatted;
+            document.getElementById('modalImg').src = imgSrc;
+            document.getElementById('qtyValue').innerText = '1';
+            document.getElementById('sizeSelect').value = '';
+
+            const addBtn = document.getElementById('modalAddBtn');
+            const sizeSelect = document.getElementById('sizeSelect');
+
+            if (isOutOfStock) {
+                addBtn.disabled = true;
+                addBtn.innerText = 'Out of Stock';
+                sizeSelect.disabled = true;
+            } else {
+                addBtn.disabled = false;
+                addBtn.innerText = 'Add to Cart';
+                sizeSelect.disabled = false;
+            }
+
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('active');
+        }
+
+        function closeModalOutside(e) {
+            if (e.target.id === 'productModal') {
+                closeProductModal();
+            }
+        }
+
+        function incrementQty() {
+            if (currentProduct.isOutOfStock) return;
+            let qty = document.getElementById('qtyValue');
+            qty.innerText = parseInt(qty.innerText) + 1;
+        }
+
+        function decrementQty() {
+            if (currentProduct.isOutOfStock) return;
+            let qty = document.getElementById('qtyValue');
+            let current = parseInt(qty.innerText);
+            if (current > 1) {
+                qty.innerText = current - 1;
+            }
+        }
+
+        function parsePriceValue(priceStr) {
+            if (typeof priceStr === 'number') return priceStr;
+            let cleaned = priceStr.replace(/,/g, '').replace(/[^0-9.]/g, '');
+            return parseFloat(cleaned) || 0;
+        }
+
+        function formatCurrency(amount) {
+            return 'ALL ' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function addToCart() {
+            if (currentProduct.isOutOfStock) return;
+
+            let size = document.getElementById('sizeSelect').value;
+            if (!size) {
+                alert('Ju lutemi zgjidhni masën (Size) para se të vazhdoni!');
+                return;
+            }
+            let quantity = parseInt(document.getElementById('qtyValue').innerText);
+
+            cart.push({
+                title: currentProduct.title,
+                price: currentProduct.price,
+                size: size,
+                quantity: quantity
+            });
+
+            localStorage.setItem('eboss_cart', JSON.stringify(cart));
+            updateCartUI();
+            closeProductModal();
+            toggleCart();
+        }
+
+        function applyCoupon() {
+            const input = document.getElementById('couponInput');
+            const msgBox = document.getElementById('couponStatusMsg');
+            if (!input) return;
+
+            const code = input.value.trim().toUpperCase();
+
+            if (code === 'EBOSS10') {
+                discountPercent = 0.10;
+                appliedCouponCode = 'EBOSS10';
+                localStorage.setItem('eboss_discount', '0.10');
+                localStorage.setItem('eboss_coupon_code', 'EBOSS10');
+                
+                msgBox.className = 'coupon-status-msg success';
+                msgBox.style.display = 'block';
+                msgBox.innerText = 'Kodi EBOSS10 u aplikua me sukses!';
+            } else {
+                discountPercent = 0;
+                appliedCouponCode = '';
+                localStorage.removeItem('eboss_discount');
+                localStorage.removeItem('eboss_coupon_code');
+
+                msgBox.className = 'coupon-status-msg error';
+                msgBox.style.display = 'block';
+                msgBox.innerText = 'Kodi i uljes nuk është i vlefshëm.';
+            }
+
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartBody = document.getElementById('cartBody');
+            const cartCount = document.getElementById('cartCount');
+            const cartFooter = document.getElementById('cartFooter');
+            const cartSummary = document.getElementById('cartSummary');
+            const couponInput = document.getElementById('couponInput');
+            const couponMsg = document.getElementById('couponStatusMsg');
+
+            let totalItemsCount = 0;
+            cart.forEach(item => totalItemsCount += item.quantity);
+            cartCount.innerText = totalItemsCount;
+
+            if (cart.length === 0) {
+                cartBody.innerHTML = '<p style="color: #6d585e; font-size: 13px; text-align: center; margin-top: 40px;">Shporta është boshe.</p>';
+                cartFooter.style.display = 'none';
+                return;
+            }
+
+            let html = '';
+            let subtotal = 0;
+
+            cart.forEach((item, index) => {
+                let itemPriceNum = parsePriceValue(item.price);
+                let itemTotal = itemPriceNum * item.quantity;
+                subtotal += itemTotal;
+
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.title}</h4>
+                            <p>Masa: ${item.size} | Sasia: ${item.quantity}</p>
+                            <p style="color: var(--accent-berry); font-weight:600;">${item.price}</p>
+                        </div>
+                        <i class="fa-solid fa-trash" style="cursor: pointer; color: #6d585e; font-size: 14px;" onclick="removeFromCart(${index})"></i>
+                    </div>
+                `;
+            });
+
+            cartBody.innerHTML = html;
+            cartFooter.style.display = 'block';
+
+            // Transporti: FALAS për blerje mbi 10,000 ALL, përndryshe 200 ALL
+            let shippingFee = (subtotal >= 10000 || subtotal === 0) ? 0 : 200;
+            let discountAmount = subtotal * discountPercent;
+            let grandTotal = subtotal - discountAmount + shippingFee;
+
+            if (appliedCouponCode === 'EBOSS10') {
+                if (couponInput && !couponInput.value) couponInput.value = 'EBOSS10';
+                if (couponMsg) {
+                    couponMsg.className = 'coupon-status-msg success';
+                    couponMsg.style.display = 'block';
+                    couponMsg.innerText = 'Kodi EBOSS10 është aktiv.';
+                }
+            } else {
+                if (couponMsg && couponMsg.className !== 'coupon-status-msg error') {
+                    couponMsg.style.display = 'none';
+                }
+            }
+
+            let summaryHtml = `
+                <div class="cart-summary-row">
+                    <span>Nëntotali:</span>
+                    <span>${formatCurrency(subtotal)}</span>
+                </div>
+            `;
+
+            if (discountAmount > 0) {
+                summaryHtml += `
+                    <div class="cart-summary-row discount-row">
+                        <span>Bonus (${appliedCouponCode}):</span>
+                        <span>-${formatCurrency(discountAmount)}</span>
+                    </div>
+                `;
+            }
+
+            if (subtotal >= 10000) {
+                summaryHtml += `
+                    <div class="cart-summary-row" style="color: #15803d; font-weight: 600;">
+                        <span>Transporti (Blerje mbi 10,000 ALL):</span>
+                        <span>FALAS</span>
+                    </div>
+                `;
+            } else {
+                summaryHtml += `
+                    <div class="cart-summary-row">
+                        <span>Transporti:</span>
+                        <span>${formatCurrency(shippingFee)}</span>
+                    </div>
+                `;
+            }
+
+            summaryHtml += `
+                <div class="cart-summary-row total-row">
+                    <span>TOTALI:</span>
+                    <span>${formatCurrency(grandTotal)}</span>
+                </div>
+            `;
+
+            cartSummary.innerHTML = summaryHtml;
+
+            // Mesazhi i WhatsApp
+            let whatsappText = "Përshëndetje, dëshiroj të bëj këtë porosi nga eBOSS Brand:\n\n";
+
+            cart.forEach((item) => {
+                whatsappText += `- ${item.title} (Masa: ${item.size}, Sasia: ${item.quantity}) - ${item.price}\n`;
+            });
+
+            whatsappText += `\n------------------------------\n`;
+            whatsappText += `Nëntotali: ${formatCurrency(subtotal)}\n`;
+            
+            if (discountAmount > 0) {
+                whatsappText += `Kodi (${appliedCouponCode}): -${formatCurrency(discountAmount)}\n`;
+            }
+
+            if (subtotal >= 10000) {
+                whatsappText += `Transporti: FALAS (Blerje mbi 10,000 ALL)\n`;
+            } else {
+                whatsappText += `Transporti: ${formatCurrency(shippingFee)}\n`;
+            }
+
+            whatsappText += `------------------------------\n`;
+            whatsappText += `TOTALI PËRFUNDIMTAR: ${formatCurrency(grandTotal)}`;
+
+            let encodedMessage = encodeURIComponent(whatsappText);
+            document.getElementById('whatsappBtn').href = `https://wa.me/18194867873?text=${encodedMessage}`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('eboss_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function handleVipSubmit(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('vipEmail');
+            const successBox = document.getElementById('vipSuccess');
+
+            if (emailInput && emailInput.value) {
+                const userEmail = emailInput.value.trim();
+                
+                successBox.style.display = 'block';
+                successBox.className = 'vip-success-box';
+                successBox.innerHTML = `Urime <strong>${userEmail}</strong>! Ju u regjistruat me sukses në VIP Club.<br>Kodi juaj personal është: <strong>EBOSS10</strong>`;
+
+                emailInput.value = '';
+            }
+        }
+    </script>
+</body>
+</html>
