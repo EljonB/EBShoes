@@ -1002,14 +1002,30 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             margin-bottom: 15px;
             border-bottom: 1px solid var(--border-color);
             padding-bottom: 15px;
         }
 
+        .cart-item-img {
+            width: 58px;
+            height: 74px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            flex-shrink: 0;
+            background: var(--surface-soft);
+        }
+
+        .cart-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
         .cart-item-info h4 {
             font-size: 13px;
-            font-weight: 500;
+            font-weight: 600;
             color: var(--text-main);
         }
 
@@ -1505,11 +1521,10 @@
                     <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
                 </div>
 
-                <!-- UGG Low Dark Brown (OUT OF STOCK) -->
-                <div class="product-card out-of-stock" data-brand="UGG" data-price="2900" data-oos="true" onclick="openProductModal('UGG Low Dark Brown', 'ALL 2,900.00', 'Images1/ugglow2.jpeg', true)">
+                <!-- UGG Low Dark Brown (BACK IN STOCK) -->
+                <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low Dark Brown', 'ALL 2,900.00', 'Images1/ugglow2.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <span class="oos-badge">OUT OF STOCK</span>
                         <img src="Images1/ugglow2.jpeg" alt="UGG Low Dark Brown">
                     </div>
                     <div class="product-name">UGG Low Dark Brown</div>
@@ -1995,7 +2010,7 @@
                 const name = card.querySelector('.product-name').innerText;
                 const priceFull = card.querySelector('.product-price').innerText;
                 const price = priceFull.split(' ')[0] + ' ' + priceFull.split(' ')[1];
-                const img = card.querySelector('img').src;
+                const img = card.querySelector('img').getAttribute('src');
                 const brand = card.getAttribute('data-brand');
                 const isOos = card.getAttribute('data-oos') === 'true';
 
@@ -2090,6 +2105,7 @@
             cart.push({
                 title: currentProduct.title,
                 price: currentProduct.price,
+                imgSrc: currentProduct.imgSrc || 'images/logo.png',
                 size: size,
                 quantity: quantity
             });
@@ -2155,9 +2171,11 @@
                 let itemPriceNum = parsePriceValue(item.price);
                 let itemTotal = itemPriceNum * item.quantity;
                 subtotal += itemTotal;
+                let itemImg = item.imgSrc || 'images/logo.png';
 
                 html += `
                     <div class="cart-item">
+                        <img class="cart-item-img" src="${itemImg}" alt="${item.title}">
                         <div class="cart-item-info">
                             <h4>${item.title}</h4>
                             <p>Masa: ${item.size} | Sasia: ${item.quantity}</p>
