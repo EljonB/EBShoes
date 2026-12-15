@@ -468,14 +468,9 @@
         }
 
         .reveal-on-scroll {
-            opacity: 0;
-            transform: translateY(34px);
-            transition: opacity 0.75s var(--smooth-ease), transform 0.75s var(--smooth-ease);
-        }
-
-        .reveal-on-scroll.is-visible {
             opacity: 1;
             transform: translateY(0);
+            transition: opacity 0.75s var(--smooth-ease), transform 0.75s var(--smooth-ease);
         }
 
         /* Section Title */
@@ -1346,7 +1341,7 @@
         </div>
     </header>
 
-    <!-- Drawer Menu (Vetëm markat që kemi produkte gjendje) -->
+    <!-- Drawer Menu -->
     <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
     <div class="drawer" id="sideDrawer">
         <div class="drawer-header">
@@ -1390,14 +1385,12 @@
             <p style="color: #6d585e; font-size: 13px; text-align: center; margin-top: 40px;">Shporta është boshe.</p>
         </div>
         <div class="cart-footer" id="cartFooter" style="display: none;">
-            <!-- Kodi i Uljes -->
             <div class="coupon-box">
                 <input type="text" id="couponInput" placeholder="Vendos kodin e uljes">
                 <button onclick="applyCoupon()">Apliko</button>
             </div>
             <div id="couponStatusMsg" class="coupon-status-msg"></div>
 
-            <!-- Përmbledhja e Çmimeve -->
             <div class="cart-summary" id="cartSummary"></div>
 
             <a href="#" id="whatsappBtn" class="whatsapp-checkout-btn" target="_blank">
@@ -1457,7 +1450,7 @@
                     <div class="product-card" data-brand="UGG" data-price="6500" data-oos="false" onclick="openProductModal('UGG Lowmel - Begie', 'ALL 6,500.00', 'Images1/lowmel-begie.jpeg', false)">
                         <div class="product-img-box">
                             <span class="bf-card-badge">CHRISTMAS PICK</span>
-                            <img src="Images1/lowmel-begie.jpeg" alt="UGG Lowmel - Begie">
+                            <img src="Images1/lowmel-begie.jpeg" alt="UGG Lowmel - Begie" onerror="handleImgFallback(this)">
                         </div>
                         <div class="product-name">UGG Lowmel - Begie</div>
                         <div class="product-price">ALL 6,500.00 <span class="old-price">ALL 9,000.00</span></div>
@@ -1466,7 +1459,7 @@
                     <div class="product-card" data-brand="UGG" data-price="6500" data-oos="false" onclick="openProductModal('UGG Lowmel - Black', 'ALL 6,500.00', 'Images1/lowmel-black.jpeg', false)">
                         <div class="product-img-box">
                             <span class="bf-card-badge">CHRISTMAS PICK</span>
-                            <img src="Images1/lowmel-black.jpeg" alt="UGG Lowmel - Black">
+                            <img src="Images1/lowmel-black.jpeg" alt="UGG Lowmel - Black" onerror="handleImgFallback(this)">
                         </div>
                         <div class="product-name">UGG Lowmel - Black</div>
                         <div class="product-price">ALL 6,500.00 <span class="old-price">ALL 9,000.00</span></div>
@@ -1475,7 +1468,7 @@
                     <div class="product-card" data-brand="UGG" data-price="6500" data-oos="false" onclick="openProductModal('UGG Lowmel - Camel', 'ALL 6,500.00', 'Images1/lowmel-camel.jpeg', false)">
                         <div class="product-img-box">
                             <span class="bf-card-badge">CHRISTMAS PICK</span>
-                            <img src="Images1/lowmel-camel.jpeg" alt="UGG Lowmel - Camel">
+                            <img src="Images1/lowmel-camel.jpeg" alt="UGG Lowmel - Camel" onerror="handleImgFallback(this)">
                         </div>
                         <div class="product-name">UGG Lowmel - Camel</div>
                         <div class="product-price">ALL 6,500.00 <span class="old-price">ALL 9,000.00</span></div>
@@ -1484,7 +1477,7 @@
                     <div class="product-card" data-brand="UGG" data-price="6500" data-oos="false" onclick="openProductModal('UGG Lowmel - Coffe', 'ALL 6,500.00', 'Images1/lowmel-coffe.jpeg', false)">
                         <div class="product-img-box">
                             <span class="bf-card-badge">CHRISTMAS PICK</span>
-                            <img src="Images1/lowmel-coffe.jpeg" alt="UGG Lowmel - Coffe">
+                            <img src="Images1/lowmel-coffe.jpeg" alt="UGG Lowmel - Coffe" onerror="handleImgFallback(this)">
                         </div>
                         <div class="product-name">UGG Lowmel - Coffe</div>
                         <div class="product-price">ALL 6,500.00 <span class="old-price">ALL 9,000.00</span></div>
@@ -1493,7 +1486,7 @@
                     <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Begie', 'ALL 2,900.00', 'Images1/uggtazz-begie.jpeg', false)">
                         <div class="product-img-box">
                             <span class="bf-card-badge">CHRISTMAS PICK</span>
-                            <img src="Images1/uggtazz-begie.jpeg" alt="UGG Tazz - Begie">
+                            <img src="Images1/uggtazz-begie.jpeg" alt="UGG Tazz - Begie" onerror="handleImgFallback(this)">
                         </div>
                         <div class="product-name">UGG Tazz - Begie</div>
                         <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
@@ -1502,7 +1495,7 @@
                     <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Black', 'ALL 2,900.00', 'Images1/uggtazz-black.jpeg', false)">
                         <div class="product-img-box">
                             <span class="bf-card-badge">CHRISTMAS PICK</span>
-                            <img src="Images1/uggtazz-black.jpeg" alt="UGG Tazz - Black">
+                            <img src="Images1/uggtazz-black.jpeg" alt="UGG Tazz - Black" onerror="handleImgFallback(this)">
                         </div>
                         <div class="product-name">UGG Tazz - Black</div>
                         <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
@@ -1511,7 +1504,7 @@
                     <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Camel', 'ALL 2,900.00', 'Images1/uggtazz-camel.jpeg', false)">
                         <div class="product-img-box">
                             <span class="bf-card-badge">CHRISTMAS PICK</span>
-                            <img src="Images1/uggtazz-camel.jpeg" alt="UGG Tazz - Camel">
+                            <img src="Images1/uggtazz-camel.jpeg" alt="UGG Tazz - Camel" onerror="handleImgFallback(this)">
                         </div>
                         <div class="product-name">UGG Tazz - Camel</div>
                         <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
@@ -1520,7 +1513,7 @@
                     <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Coffe', 'ALL 2,900.00', 'Images1/uggtazz-coffe.jpeg', false)">
                         <div class="product-img-box">
                             <span class="bf-card-badge">CHRISTMAS PICK</span>
-                            <img src="Images1/uggtazz-coffe.jpeg" alt="UGG Tazz - Coffe">
+                            <img src="Images1/uggtazz-coffe.jpeg" alt="UGG Tazz - Coffe" onerror="handleImgFallback(this)">
                         </div>
                         <div class="product-name">UGG Tazz - Coffe</div>
                         <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
@@ -1528,13 +1521,13 @@
                 </div>
             </div>
 
-            <!-- Katalogu i plotë i produkteve të dyqanit (23 artikujt e Images1 të gjitha .jpeg) -->
+            <!-- Katalogu i plotë i produkteve të dyqanit -->
             <div id="allProductsSource" style="display: none;">
-                <!-- UGG Lowmel (6,500 ALL nga 9,000 ALL) -->
+                <!-- UGG Lowmel -->
                 <div class="product-card" data-brand="UGG" data-price="6500" data-oos="false" onclick="openProductModal('UGG Lowmel - Begie', 'ALL 6,500.00', 'Images1/lowmel-begie.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/lowmel-begie.jpeg" alt="UGG Lowmel - Begie">
+                        <img src="Images1/lowmel-begie.jpeg" alt="UGG Lowmel - Begie" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">UGG Lowmel - Begie</div>
                     <div class="product-price">ALL 6,500.00 <span class="old-price">ALL 9,000.00</span></div>
@@ -1543,7 +1536,7 @@
                 <div class="product-card" data-brand="UGG" data-price="6500" data-oos="false" onclick="openProductModal('UGG Lowmel - Black', 'ALL 6,500.00', 'Images1/lowmel-black.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/lowmel-black.jpeg" alt="UGG Lowmel - Black">
+                        <img src="Images1/lowmel-black.jpeg" alt="UGG Lowmel - Black" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">UGG Lowmel - Black</div>
                     <div class="product-price">ALL 6,500.00 <span class="old-price">ALL 9,000.00</span></div>
@@ -1552,7 +1545,7 @@
                 <div class="product-card" data-brand="UGG" data-price="6500" data-oos="false" onclick="openProductModal('UGG Lowmel - Camel', 'ALL 6,500.00', 'Images1/lowmel-camel.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/lowmel-camel.jpeg" alt="UGG Lowmel - Camel">
+                        <img src="Images1/lowmel-camel.jpeg" alt="UGG Lowmel - Camel" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">UGG Lowmel - Camel</div>
                     <div class="product-price">ALL 6,500.00 <span class="old-price">ALL 9,000.00</span></div>
@@ -1561,17 +1554,17 @@
                 <div class="product-card" data-brand="UGG" data-price="6500" data-oos="false" onclick="openProductModal('UGG Lowmel - Coffe', 'ALL 6,500.00', 'Images1/lowmel-coffe.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/lowmel-coffe.jpeg" alt="UGG Lowmel - Coffe">
+                        <img src="Images1/lowmel-coffe.jpeg" alt="UGG Lowmel - Coffe" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">UGG Lowmel - Coffe</div>
                     <div class="product-price">ALL 6,500.00 <span class="old-price">ALL 9,000.00</span></div>
                 </div>
 
-                <!-- UGG Low (2,900 ALL) -->
+                <!-- UGG Low -->
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low - Begie', 'ALL 2,900.00', 'Images1/ugglow-begie.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/ugglow-begie.jpeg" alt="UGG Low - Begie">
+                        <img src="Images1/ugglow-begie.jpeg" alt="UGG Low - Begie" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">UGG Low - Begie</div>
                     <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
@@ -1580,7 +1573,7 @@
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low - Black', 'ALL 2,900.00', 'Images1/ugglow-black.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/ugglow-black.jpeg" alt="UGG Low - Black">
+                        <img src="Images1/ugglow-black.jpeg" alt="UGG Low - Black" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">UGG Low - Black</div>
                     <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
@@ -1589,7 +1582,7 @@
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low - Coffe', 'ALL 2,900.00', 'Images1/ugglow-coffe.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/ugglow-coffe.jpeg" alt="UGG Low - Coffe">
+                        <img src="Images1/ugglow-coffe.jpeg" alt="UGG Low - Coffe" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">UGG Low - Coffe</div>
                     <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
@@ -1598,7 +1591,7 @@
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low - Khaki', 'ALL 2,900.00', 'Images1/ugglow-khaki.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/ugglow-khaki.jpeg" alt="UGG Low - Khaki">
+                        <img src="Images1/ugglow-khaki.jpeg" alt="UGG Low - Khaki" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">UGG Low - Khaki</div>
                     <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
@@ -1607,17 +1600,17 @@
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Low - Sand', 'ALL 2,900.00', 'Images1/ugglow-sand.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/ugglow-sand.jpeg" alt="UGG Low - Sand">
+                        <img src="Images1/ugglow-sand.jpeg" alt="UGG Low - Sand" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">UGG Low - Sand</div>
                     <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
                 </div>
 
-                <!-- UGG Tazz (2,900 ALL) -->
+                <!-- UGG Tazz -->
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Begie', 'ALL 2,900.00', 'Images1/uggtazz-begie.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/uggtazz-begie.jpeg" alt="UGG Tazz - Begie">
+                        <img src="Images1/uggtazz-begie.jpeg" alt="UGG Tazz - Begie" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">UGG Tazz - Begie</div>
                     <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
@@ -1626,7 +1619,7 @@
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Black', 'ALL 2,900.00', 'Images1/uggtazz-black.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/uggtazz-black.jpeg" alt="UGG Tazz - Black">
+                        <img src="Images1/uggtazz-black.jpeg" alt="UGG Tazz - Black" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">UGG Tazz - Black</div>
                     <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
@@ -1635,7 +1628,7 @@
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Camel', 'ALL 2,900.00', 'Images1/uggtazz-camel.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/uggtazz-camel.jpeg" alt="UGG Tazz - Camel">
+                        <img src="Images1/uggtazz-camel.jpeg" alt="UGG Tazz - Camel" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">UGG Tazz - Camel</div>
                     <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
@@ -1644,17 +1637,17 @@
                 <div class="product-card" data-brand="UGG" data-price="2900" data-oos="false" onclick="openProductModal('UGG Tazz - Coffe', 'ALL 2,900.00', 'Images1/uggtazz-coffe.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/uggtazz-coffe.jpeg" alt="UGG Tazz - Coffe">
+                        <img src="Images1/uggtazz-coffe.jpeg" alt="UGG Tazz - Coffe" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">UGG Tazz - Coffe</div>
                     <div class="product-price">ALL 2,900.00 <span class="old-price">ALL 6,500.00</span></div>
                 </div>
 
-                <!-- Nike (3,000 - 3,500 ALL) -->
+                <!-- Nike -->
                 <div class="product-card" data-brand="Nike" data-price="3000" data-oos="false" onclick="openProductModal('Nike AF1', 'ALL 3,000.00', 'Images1/nikeaf1.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/nikeaf1.jpeg" alt="Nike AF1">
+                        <img src="Images1/nikeaf1.jpeg" alt="Nike AF1" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">Nike AF1</div>
                     <div class="product-price">ALL 3,000.00 <span class="old-price">ALL 5,500.00</span></div>
@@ -1663,7 +1656,7 @@
                 <div class="product-card" data-brand="Nike" data-price="3500" data-oos="false" onclick="openProductModal('Nike Dunk White', 'ALL 3,500.00', 'Images1/dunk1.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/dunk1.jpeg" alt="Nike Dunk White">
+                        <img src="Images1/dunk1.jpeg" alt="Nike Dunk White" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">Nike Dunk White</div>
                     <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
@@ -1672,7 +1665,7 @@
                 <div class="product-card" data-brand="Nike" data-price="3500" data-oos="false" onclick="openProductModal('Nike Dunk Burgunday', 'ALL 3,500.00', 'Images1/dunk2.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/dunk2.jpeg" alt="Nike Dunk Burgunday">
+                        <img src="Images1/dunk2.jpeg" alt="Nike Dunk Burgunday" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">Nike Dunk Burgunday</div>
                     <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
@@ -1681,18 +1674,18 @@
                 <div class="product-card" data-brand="Nike" data-price="3500" data-oos="false" onclick="openProductModal('Nike Dunk Pink', 'ALL 3,500.00', 'Images1/dunk3.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/dunk3.jpeg" alt="Nike Dunk Pink">
+                        <img src="Images1/dunk3.jpeg" alt="Nike Dunk Pink" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">Nike Dunk Pink</div>
                     <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
                 </div>
 
-                <!-- Adidas (3,500 ALL, Out of Stock) -->
+                <!-- Adidas -->
                 <div class="product-card out-of-stock" data-brand="Adidas" data-price="3500" data-oos="true" onclick="openProductModal('Adidas Spezial - Dark Blue', 'ALL 3,500.00', 'Images1/adidas1.jpeg', true)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <span class="oos-badge">OUT OF STOCK</span>
-                        <img src="Images1/adidas1.jpeg" alt="Adidas Spezial - Dark Blue">
+                        <img src="Images1/adidas1.jpeg" alt="Adidas Spezial - Dark Blue" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">Adidas Spezial - Dark Blue</div>
                     <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
@@ -1702,7 +1695,7 @@
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <span class="oos-badge">OUT OF STOCK</span>
-                        <img src="Images1/adidas2.jpeg" alt="Adidas Spezial - Brown">
+                        <img src="Images1/adidas2.jpeg" alt="Adidas Spezial - Brown" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">Adidas Spezial - Brown</div>
                     <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
@@ -1712,17 +1705,17 @@
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
                         <span class="oos-badge">OUT OF STOCK</span>
-                        <img src="Images1/adidas3.jpeg" alt="Adidas Spezial - Red">
+                        <img src="Images1/adidas3.jpeg" alt="Adidas Spezial - Red" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">Adidas Spezial - Red</div>
                     <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
                 </div>
 
-                <!-- Jordan (3,500 ALL) -->
+                <!-- Jordan -->
                 <div class="product-card" data-brand="Jordan" data-price="3500" data-oos="false" onclick="openProductModal('Jordan 1 - Skye Blue', 'ALL 3,500.00', 'Images1/Jordan1.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/Jordan1.jpeg" alt="Jordan 1 - Skye Blue">
+                        <img src="Images1/Jordan1.jpeg" alt="Jordan 1 - Skye Blue" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">Jordan 1 - Skye Blue</div>
                     <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
@@ -1731,17 +1724,17 @@
                 <div class="product-card" data-brand="Jordan" data-price="3500" data-oos="false" onclick="openProductModal('Jordan 1 - Black', 'ALL 3,500.00', 'Images1/Jordan2.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/Jordan2.jpeg" alt="Jordan 1 - Black">
+                        <img src="Images1/Jordan2.jpeg" alt="Jordan 1 - Black" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">Jordan 1 - Black</div>
                     <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 8,500.00</span></div>
                 </div>
 
-                <!-- New Balance (3,500 ALL) -->
+                <!-- New Balance -->
                 <div class="product-card" data-brand="New Balance" data-price="3500" data-oos="false" onclick="openProductModal('New Balance 2', 'ALL 3,500.00', 'Images1/newbalance2.jpeg', false)">
                     <div class="product-img-box">
                         <span class="bf-card-badge">CHRISTMAS PICK</span>
-                        <img src="Images1/newbalance2.jpeg" alt="New Balance 2">
+                        <img src="Images1/newbalance2.jpeg" alt="New Balance 2" onerror="handleImgFallback(this)">
                     </div>
                     <div class="product-name">New Balance 2</div>
                     <div class="product-price">ALL 3,500.00 <span class="old-price">ALL 9,500.00</span></div>
@@ -1782,7 +1775,7 @@
     <div class="modal-overlay" id="productModal" onclick="closeModalOutside(event)">
         <div class="modal-box">
             <button class="modal-close-btn" onclick="closeProductModal()"><i class="fa-solid fa-xmark"></i></button>
-            <img class="modal-img" id="modalImg" src="" alt="Product">
+            <img class="modal-img" id="modalImg" src="" alt="Product" onerror="handleImgFallback(this)">
             <div class="modal-title-price">
                 <h2 id="modalTitle">Emri</h2>
                 <p id="modalPrice">Çmimi</p>
@@ -1842,7 +1835,14 @@
 
     <!-- JavaScript -->
     <script>
-        let cart = JSON.parse(localStorage.getItem('eboss_cart')) || [];
+        let cart = [];
+        try {
+            cart = JSON.parse(localStorage.getItem('eboss_cart')) || [];
+            if (!Array.isArray(cart)) cart = [];
+        } catch (e) {
+            cart = [];
+        }
+
         let currentProduct = {};
         let currentBrand = localStorage.getItem('eboss_brand') || 'all';
         let currentView = localStorage.getItem('eboss_view') || 'home';
@@ -1851,6 +1851,23 @@
         let appliedCouponCode = localStorage.getItem('eboss_coupon_code') || '';
 
         let lastScrollY = window.scrollY;
+
+        function handleImgFallback(img) {
+            if (!img) return;
+            const fallbacks = (img.dataset.fallbacks || '.jpg,.JPG,.JPEG,.png').split(',');
+            const idx = parseInt(img.dataset.fbIdx || '0', 10);
+            const baseSrc = img.dataset.baseSrc || img.getAttribute('src') || '';
+            img.dataset.baseSrc = baseSrc;
+            const rootPath = baseSrc.replace(/\.[^/.]+$/, '');
+
+            if (idx < fallbacks.length) {
+                img.dataset.fbIdx = String(idx + 1);
+                img.src = rootPath + fallbacks[idx];
+            } else if (!img.dataset.svgFallback) {
+                img.dataset.svgFallback = '1';
+                img.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='400' viewBox='0 0 300 400'><rect width='300' height='400' fill='%23f5ece6'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%236d585e' font-family='sans-serif' font-size='14'>eBOSS Image</text></svg>";
+            }
+        }
 
         window.addEventListener('DOMContentLoaded', () => {
             initHolidaySnow();
@@ -1887,19 +1904,8 @@
             const heroTitle = document.getElementById('heroTitle');
             const scrollHint = document.getElementById('scrollHint');
 
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                    }
-                });
-            }, {
-                threshold: 0.12,
-                rootMargin: '0px 0px -30px 0px'
-            });
-
             document.querySelectorAll('.reveal-on-scroll').forEach(el => {
-                observer.observe(el);
+                el.classList.add('is-visible');
             });
 
             window.addEventListener('scroll', () => {
@@ -1912,7 +1918,6 @@
                     header.classList.remove('scrolled');
                 }
 
-                // Smoothly reveal/hide header when scrolling up/down past the hero
                 if (currentY > heroHeight * 0.65 && currentY > lastScrollY + 8) {
                     header.classList.add('header-hidden');
                     if (topBar) topBar.style.opacity = '0.35';
@@ -1921,7 +1926,6 @@
                     if (topBar) topBar.style.opacity = '1';
                 }
 
-                // Subtle hero parallax & fade while scrolling
                 const progress = Math.min(currentY / (heroHeight * 0.75), 1);
                 if (heroTag && heroTitle) {
                     heroTag.style.transform = `translateY(${progress * -18}px)`;
@@ -1939,10 +1943,7 @@
 
         function revealVisibleElements() {
             document.querySelectorAll('.reveal-on-scroll').forEach(el => {
-                const rect = el.getBoundingClientRect();
-                if (rect.top < window.innerHeight * 0.95) {
-                    el.classList.add('is-visible');
-                }
+                el.classList.add('is-visible');
             });
         }
 
@@ -1979,7 +1980,7 @@
             if(smooth) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
-            setTimeout(revealVisibleElements, 120);
+            revealVisibleElements();
         }
 
         function openCatalog(brand, smooth = true) {
@@ -2004,7 +2005,7 @@
             if(smooth) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
-            setTimeout(revealVisibleElements, 120);
+            revealVisibleElements();
         }
 
         function renderCatalogProducts() {
@@ -2065,7 +2066,7 @@
                 if(name.toLowerCase().includes(query.toLowerCase()) || brand.toLowerCase().includes(query.toLowerCase())) {
                     html += `
                         <div class="search-result-item" onclick="toggleSearch(); openProductModal('${name}', '${price}', '${img}', ${isOos})">
-                            <img src="${img}" alt="${name}" style="${isOos ? 'opacity: 0.45;' : ''}">
+                            <img src="${img}" alt="${name}" onerror="handleImgFallback(this)" style="${isOos ? 'opacity: 0.45;' : ''}">
                             <div>
                                 <h4 style="font-size: 14px; font-weight: 500;">${name} ${isOos ? '<span style="color:#8f2d38; font-size:11px; margin-left:6px;">(Out of Stock)</span>' : ''}</h4>
                                 <p style="font-size: 12px; color: var(--accent-berry); font-weight: 600;">${price}</p>
@@ -2085,7 +2086,13 @@
             currentProduct = { title, price: finalPriceFormatted, imgSrc, isOutOfStock };
             document.getElementById('modalTitle').innerText = title;
             document.getElementById('modalPrice').innerText = finalPriceFormatted;
-            document.getElementById('modalImg').src = imgSrc;
+
+            const modalImg = document.getElementById('modalImg');
+            delete modalImg.dataset.fbIdx;
+            delete modalImg.dataset.baseSrc;
+            delete modalImg.dataset.svgFallback;
+            modalImg.src = imgSrc;
+
             document.getElementById('qtyValue').innerText = '1';
             document.getElementById('sizeSelect').value = '';
 
@@ -2132,7 +2139,7 @@
 
         function parsePriceValue(priceStr) {
             if (typeof priceStr === 'number') return priceStr;
-            let cleaned = priceStr.replace(/,/g, '').replace(/[^0-9.]/g, '');
+            let cleaned = String(priceStr).replace(/,/g, '').replace(/[^0-9.]/g, '');
             return parseFloat(cleaned) || 0;
         }
 
@@ -2158,7 +2165,10 @@
                 quantity: quantity
             });
 
-            localStorage.setItem('eboss_cart', JSON.stringify(cart));
+            try {
+                localStorage.setItem('eboss_cart', JSON.stringify(cart));
+            } catch (e) {}
+
             updateCartUI();
             closeProductModal();
             toggleCart();
@@ -2203,7 +2213,7 @@
             const couponMsg = document.getElementById('couponStatusMsg');
 
             let totalItemsCount = 0;
-            cart.forEach(item => totalItemsCount += item.quantity);
+            cart.forEach(item => totalItemsCount += (parseInt(item.quantity, 10) || 1));
             cartCount.innerText = totalItemsCount;
 
             if (cart.length === 0) {
@@ -2216,17 +2226,18 @@
             let subtotal = 0;
 
             cart.forEach((item, index) => {
+                const qty = parseInt(item.quantity, 10) || 1;
                 let itemPriceNum = parsePriceValue(item.price);
-                let itemTotal = itemPriceNum * item.quantity;
+                let itemTotal = itemPriceNum * qty;
                 subtotal += itemTotal;
                 let itemImg = item.imgSrc || 'images/logo.png';
 
                 html += `
                     <div class="cart-item">
-                        <img class="cart-item-img" src="${itemImg}" alt="${item.title}">
+                        <img class="cart-item-img" src="${itemImg}" alt="${item.title}" onerror="handleImgFallback(this)">
                         <div class="cart-item-info">
                             <h4>${item.title}</h4>
-                            <p>Masa: ${item.size} | Sasia: ${item.quantity}</p>
+                            <p>Masa: ${item.size} | Sasia: ${qty}</p>
                             <p style="color: var(--accent-berry); font-weight:600;">${item.price}</p>
                         </div>
                         <i class="fa-solid fa-trash" style="cursor: pointer; color: #6d585e; font-size: 14px;" onclick="removeFromCart(${index})"></i>
@@ -2237,7 +2248,6 @@
             cartBody.innerHTML = html;
             cartFooter.style.display = 'block';
 
-            // Transporti: FALAS për blerje mbi 10,000 ALL, përndryshe 200 ALL
             let shippingFee = (subtotal >= 10000 || subtotal === 0) ? 0 : 200;
             let discountAmount = subtotal * discountPercent;
             let grandTotal = subtotal - discountAmount + shippingFee;
@@ -2296,11 +2306,11 @@
 
             cartSummary.innerHTML = summaryHtml;
 
-            // Mesazhi i WhatsApp
             let whatsappText = "Përshëndetje, dëshiroj të bëj këtë porosi nga eBOSS Brand:\n\n";
 
             cart.forEach((item) => {
-                whatsappText += `- ${item.title} (Masa: ${item.size}, Sasia: ${item.quantity}) - ${item.price}\n`;
+                const qty = parseInt(item.quantity, 10) || 1;
+                whatsappText += `- ${item.title} (Masa: ${item.size}, Sasia: ${qty}) - ${item.price}\n`;
             });
 
             whatsappText += `\n------------------------------\n`;
@@ -2325,7 +2335,9 @@
 
         function removeFromCart(index) {
             cart.splice(index, 1);
-            localStorage.setItem('eboss_cart', JSON.stringify(cart));
+            try {
+                localStorage.setItem('eboss_cart', JSON.stringify(cart));
+            } catch (e) {}
             updateCartUI();
         }
 
