@@ -1349,13 +1349,13 @@
             <button class="drawer-close" onclick="toggleDrawer()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <ul class="drawer-links">
-            <li><a href="#" onclick="goHome(); toggleDrawer();">Home</a></li>
-            <li><a href="#" onclick="openCatalog('all'); toggleDrawer();">All Products</a></li>
-            <li><a href="#" onclick="openCatalog('UGG'); toggleDrawer();">UGG</a></li>
-            <li><a href="#" onclick="openCatalog('Nike'); toggleDrawer();">Nike</a></li>
-            <li><a href="#" onclick="openCatalog('Adidas'); toggleDrawer();">Adidas</a></li>
-            <li><a href="#" onclick="openCatalog('Jordan'); toggleDrawer();">Jordan</a></li>
-            <li><a href="#" onclick="openCatalog('New Balance'); toggleDrawer();">New Balance</a></li>
+            <li><a href="#" onclick="goHome(); toggleDrawer(); return false;">Home</a></li>
+            <li><a href="#" onclick="openCatalog('all'); toggleDrawer(); return false;">All Products</a></li>
+            <li><a href="#" onclick="openCatalog('UGG'); toggleDrawer(); return false;">UGG</a></li>
+            <li><a href="#" onclick="openCatalog('Nike'); toggleDrawer(); return false;">Nike</a></li>
+            <li><a href="#" onclick="openCatalog('Adidas'); toggleDrawer(); return false;">Adidas</a></li>
+            <li><a href="#" onclick="openCatalog('Jordan'); toggleDrawer(); return false;">Jordan</a></li>
+            <li><a href="#" onclick="openCatalog('New Balance'); toggleDrawer(); return false;">New Balance</a></li>
         </ul>
     </div>
 
@@ -1412,7 +1412,7 @@
             <select id="sortSelect">
                 <option value="default">Zgjidh...</option>
                 <option value="low-high">Çmimi: I ulët në të lartë</option>
-                <option value="high-low">Çmimi: I lartë në të lartë</option>
+                <option value="high-low">Çmimi: I lartë në të ulët</option>
             </select>
         </div>
 
@@ -1435,13 +1435,13 @@
             <h1 class="hero-title-main" id="heroTitle">Elegancë &amp; Stil</h1>
             <p class="hero-subtitle-holiday">Dhurata festive dhe silueta ikonikë për ditët më të ngrohta të dimrit.</p>
             <a href="#catalog" class="shop-now-btn" onclick="openCatalog('all'); return false;">Shop Collection</a>
-            <a href="#black-friday-specials" class="scroll-hint" id="scrollHint">
+            <a href="#christmas-specials" class="scroll-hint" id="scrollHint">
                 <span>Scroll</span>
                 <i class="fa-solid fa-chevron-down"></i>
             </a>
         </div>
 
-        <div class="below-hero-content" id="black-friday-specials">
+        <div class="below-hero-content" id="christmas-specials">
             <div class="section-title reveal-on-scroll">Christmas Specials</div>
 
             <!-- Scroll horizontal me UGG Lowmel dhe UGG Tazz -->
@@ -1854,7 +1854,7 @@
 
         function handleImgFallback(img) {
             if (!img) return;
-            const fallbacks = (img.dataset.fallbacks || '.jpg,.JPG,.JPEG,.png').split(',');
+            const fallbacks = (img.dataset.fallbacks || '.jpg,.JPG,.JPEG,.png,.jfif,.JFIF').split(',');
             const idx = parseInt(img.dataset.fbIdx || '0', 10);
             const baseSrc = img.dataset.baseSrc || img.getAttribute('src') || '';
             img.dataset.baseSrc = baseSrc;
@@ -1960,7 +1960,7 @@
         function toggleSearch() {
             const modal = document.getElementById('searchModal');
             modal.classList.toggle('active');
-            if(modal.classList.contains('active')) {
+            if (modal.classList.contains('active')) {
                 document.getElementById('searchInput').focus();
             }
         }
@@ -1977,7 +1977,7 @@
 
             document.getElementById('homeView').classList.add('active');
             document.getElementById('catalogView').classList.remove('active');
-            if(smooth) {
+            if (smooth) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
             revealVisibleElements();
@@ -2002,7 +2002,7 @@
             breadcrumb.innerText = title;
 
             renderCatalogProducts();
-            if(smooth) {
+            if (smooth) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
             revealVisibleElements();
@@ -2049,23 +2049,26 @@
             const resultsContainer = document.getElementById('searchResults');
             const allCards = document.querySelectorAll('#allProductsSource .product-card');
             
-            if(!query.trim()) {
+            if (!query.trim()) {
                 resultsContainer.innerHTML = '<p style="color: #6d585e; text-align: center; margin-top: 30px; font-size: 14px;">Shkruani emrin e produktit për të kërkuar...</p>';
                 return;
             }
 
             let html = '';
             allCards.forEach(card => {
-                const name = card.querySelector('.product-name').innerText;
-                const priceFull = card.querySelector('.product-price').innerText;
-                const price = priceFull.split(' ')[0] + ' ' + priceFull.split(' ')[1];
+                const name = card.querySelector('.product-name').innerText.trim();
+                const priceNode = card.querySelector('.product-price');
+                const price = priceNode && priceNode.childNodes[0] ? priceNode.childNodes[0].textContent.trim() : '';
                 const img = card.querySelector('img').getAttribute('src');
                 const brand = card.getAttribute('data-brand');
                 const isOos = card.getAttribute('data-oos') === 'true';
 
-                if(name.toLowerCase().includes(query.toLowerCase()) || brand.toLowerCase().includes(query.toLowerCase())) {
+                if (name.toLowerCase().includes(query.toLowerCase()) || brand.toLowerCase().includes(query.toLowerCase())) {
+                    const safeName = name.replace(/'/g, "\\'");
+                    const safePrice = price.replace(/'/g, "\\'");
+                    const safeImg = img.replace(/'/g, "\\'");
                     html += `
-                        <div class="search-result-item" onclick="toggleSearch(); openProductModal('${name}', '${price}', '${img}', ${isOos})">
+                        <div class="search-result-item" onclick="toggleSearch(); openProductModal('${safeName}', '${safePrice}', '${safeImg}', ${isOos})">
                             <img src="${img}" alt="${name}" onerror="handleImgFallback(this)" style="${isOos ? 'opacity: 0.45;' : ''}">
                             <div>
                                 <h4 style="font-size: 14px; font-weight: 500;">${name} ${isOos ? '<span style="color:#8f2d38; font-size:11px; margin-left:6px;">(Out of Stock)</span>' : ''}</h4>
@@ -2125,13 +2128,13 @@
         function incrementQty() {
             if (currentProduct.isOutOfStock) return;
             let qty = document.getElementById('qtyValue');
-            qty.innerText = parseInt(qty.innerText) + 1;
+            qty.innerText = parseInt(qty.innerText, 10) + 1;
         }
 
         function decrementQty() {
             if (currentProduct.isOutOfStock) return;
             let qty = document.getElementById('qtyValue');
-            let current = parseInt(qty.innerText);
+            let current = parseInt(qty.innerText, 10);
             if (current > 1) {
                 qty.innerText = current - 1;
             }
@@ -2155,7 +2158,7 @@
                 alert('Ju lutemi zgjidhni masën (Size) para se të vazhdoni!');
                 return;
             }
-            let quantity = parseInt(document.getElementById('qtyValue').innerText);
+            let quantity = parseInt(document.getElementById('qtyValue').innerText, 10);
 
             cart.push({
                 title: currentProduct.title,
@@ -2195,6 +2198,7 @@
                 appliedCouponCode = '';
                 localStorage.removeItem('eboss_discount');
                 localStorage.removeItem('eboss_coupon_code');
+                input.value = '';
 
                 msgBox.className = 'coupon-status-msg error';
                 msgBox.style.display = 'block';
